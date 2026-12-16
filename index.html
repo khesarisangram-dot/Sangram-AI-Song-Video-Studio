@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Song & Video Studio</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101322;color:#fff;font-family:Arial,sans-serif}
@@ -27,12 +28,13 @@ label{display:block;margin:12px 0 5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .key{background:#f5f5f5;color:#111;width:55px;height:115px;border-radius:0 0 8px 8px;margin:2px;font-weight:bold}
 .keys{display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
-#preview{width:100%;max-height:390px;display:block;background:#080b17;border-radius:10px}
+#preview{width:100%;max-height:390px;display:block;background:#080b17;border-radius:10px;touch-action:none;cursor:crosshair}
 .small{font-size:13px;color:#bbc5dc;line-height:1.5}
 .status{color:#71e6a4;min-height:20px}
 footer{text-align:center;padding:25px;color:#9ba7c4}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -48,7 +50,7 @@ footer{text-align:center;padding:25px;color:#9ba7c4}
 <button class="red" onclick="stopMic()">Stop Microphone</button>
 <button onclick="startAudioRecording()">Record Song</button>
 <button class="red" onclick="stopAudioRecording()">Stop & Download Audio</button>
-<p class="small">Microphone permission allow karna hoga. Mic aur studio music mix record honge.</p>
+<p class="small">Microphone permission allow karna hoga.</p>
 <label>Voice Volume</label>
 <input id="voiceVol" type="range" min="0" max="2" step=".05" value="1" oninput="setVoiceVolume(this.value)">
 </div>
@@ -57,7 +59,7 @@ footer{text-align:center;padding:25px;color:#9ba7c4}
 <h2>🎹 2. Piano / Tune Maker</h2>
 <p class="small">Keyboard buttons dabakar apni tune banao.</p>
 <div class="keys" id="keys"></div>
-<label>Instrument sound</label>
+<label>Instrument Sound</label>
 <select id="instrument">
 <option value="sine">Soft Piano</option>
 <option value="triangle">Warm Keyboard</option>
@@ -90,7 +92,7 @@ footer{text-align:center;padding:25px;color:#9ba7c4}
 <input id="reverb" type="range" min="0" max=".8" step=".05" value=".2">
 </div>
 </div>
-<p class="small">Echo aur reverb recording ke mixed audio par apply honge.</p>
+<p class="small">Echo aur reverb mixed audio par apply honge.</p>
 </div>
 
 <div class="panel">
@@ -108,12 +110,12 @@ footer{text-align:center;padding:25px;color:#9ba7c4}
 
 <div class="panel">
 <h2>🖼️ 6. Photo Editing & Background</h2>
-<label>Apni photo upload karo</label>
+<label>Apni Photo Upload Karo</label>
 <input type="file" id="photoInput" accept="image/*">
 
 <div class="grid">
 <div>
-<label>Background select karo</label>
+<label>Background Select Karo</label>
 <select id="background" onchange="loadSelectedBackground()">
 <option value="sea">Sea Beach</option>
 <option value="mountain">Misty Mountain</option>
@@ -129,9 +131,10 @@ footer{text-align:center;padding:25px;color:#9ba7c4}
 <option value="plain">Blue Studio</option>
 </select>
 </div>
+
 <div>
-<label>Photo size</label>
-<select id="photoFit" onchange="drawPreview()">
+<label>Photo Size</label>
+<select id="photoFit" onchange="prepareEditedPhoto();drawPreview()">
 <option value="contain">Show Full Photo</option>
 <option value="cover">Fill Screen</option>
 </select>
@@ -141,21 +144,34 @@ footer{text-align:center;padding:25px;color:#9ba7c4}
 <button class="green" onclick="removePhotoBackground()">✨ AI Remove Background</button>
 <button onclick="resetPhoto()">Reset Original Photo</button>
 
-<p class="small">AI removal ke liye internet zaroori hai. Pehli baar model download hone me waqt lag sakta hai. Processing browser me hoti hai. Ye experimental feature hai.</p>
+<div class="panel">
+<h2>🖌️ 7. Restore & Eraser Brush</h2>
+<p class="small">AI se haath, ungli ya body cut ho jaye to Restore Brush se original photo ka hissa wapas paint karo.</p>
+
+<button class="green" onclick="setBrushMode('restore')">🖌️ Restore Brush</button>
+<button class="red" onclick="setBrushMode('erase')">Eraser Brush</button>
+
+<label>Brush Size: <span id="brushValue">35</span></label>
+<input id="brushSize" type="range" min="5" max="150" value="35">
+
+<p class="small">Restore Brush original photo se pixels wapas laata hai. Eraser Brush edited photo ka hissa transparent karta hai. Brush chalane ke liye preview par mouse ya finger se drag karo.</p>
+</div>
+
 <p class="status" id="aiStatus">Photo upload karo.</p>
+<p class="small">AI removal ke liye internet zaroori hai. Pehli baar model download hone me waqt lag sakta hai. Processing browser me hoti hai. Ye experimental feature hai.</p>
 </div>
 
 <div class="panel">
-<h2>🎬 7. Video Studio</h2>
+<h2>🎬 8. Video Studio</h2>
 <canvas id="preview" width="1280" height="720"></canvas>
 <button onclick="drawPreview()">Refresh Preview</button>
 <button class="green" onclick="startVideo()">● Start Video Recording</button>
 <button class="red" onclick="stopVideo()">■ Stop & Download Video</button>
-<p class="small">Photo, selected background, lyrics aur studio audio video me record honge.</p>
+<p class="small">Photo, background, lyrics aur studio audio video me record honge.</p>
 </div>
 
 <div class="panel">
-<h2>📥 8. Download</h2>
+<h2>📥 9. Download</h2>
 <p class="status" id="status">Studio ready. Start Microphone ya Piano se shuru karo.</p>
 <p class="small">Audio aur video WebM format me download honge. MP3/MP4 export abhi available nahi hai.</p>
 </div>
@@ -171,7 +187,11 @@ let mediaDest=null,micStream=null,micSource=null;
 let audioRecorder=null,videoRecorder=null;
 let audioChunks=[],videoChunks=[];
 let beatTimer=null,beatStep=0,beatOn=false;
+
 let photo=null,originalPhoto=null,bgImage=null,lyricText="";
+let editCanvas=null;
+let brushMode="restore";
+let isPainting=false;
 let videoCanvasStream=null,animationFrame=null;
 
 const bgUrls={
@@ -197,10 +217,13 @@ function initAudio(){
  voiceGain=ctx.createGain();
  musicGain=ctx.createGain();
 
+ voiceGain.gain.value=Number(document.getElementById("voiceVol").value);
+ musicGain.gain.value=Number(document.getElementById("musicVol").value);
+
  delay=ctx.createDelay(1);
  delay.delayTime.value=.28;
  delayGain=ctx.createGain();
- delayGain.gain.value=.2;
+ delayGain.gain.value=Number(document.getElementById("echo").value);
 
  convolver=ctx.createConvolver();
  let length=ctx.sampleRate*1.5;
@@ -215,7 +238,7 @@ function initAudio(){
 
  convolver.buffer=impulse;
  reverbGain=ctx.createGain();
- reverbGain.gain.value=.2;
+ reverbGain.gain.value=Number(document.getElementById("reverb").value);
 
  mediaDest=ctx.createMediaStreamDestination();
 
@@ -409,6 +432,8 @@ document.getElementById("reverb").addEventListener("input",e=>{
  reverbGain.gain.value=Number(e.target.value);
 });
 
+/* PHOTO UPLOAD */
+
 document.getElementById("photoInput").addEventListener("change",e=>{
  let file=e.target.files[0];
  if(!file)return;
@@ -419,8 +444,10 @@ document.getElementById("photoInput").addEventListener("change",e=>{
  img.onload=()=>{
   originalPhoto=img;
   photo=img;
+  editCanvas=null;
   drawPreview();
   document.getElementById("aiStatus").textContent="Photo ready!";
+  URL.revokeObjectURL(url);
  };
 
  img.onerror=()=>{
@@ -432,9 +459,12 @@ document.getElementById("photoInput").addEventListener("change",e=>{
 
 function resetPhoto(){
  photo=originalPhoto;
+ editCanvas=null;
  drawPreview();
  document.getElementById("aiStatus").textContent="Original photo restored.";
 }
+
+/* BACKGROUND */
 
 function loadSelectedBackground(){
  let key=document.getElementById("background").value;
@@ -444,6 +474,8 @@ function loadSelectedBackground(){
   drawPreview();
   return;
  }
+
+ document.getElementById("aiStatus").textContent="Background loading...";
 
  let img=new Image();
  img.crossOrigin="anonymous";
@@ -462,6 +494,31 @@ function loadSelectedBackground(){
 
  img.src=bgUrls[key];
 }
+
+/* PHOTO POSITION */
+
+function getPhotoRect(){
+ let c=document.getElementById("preview");
+ if(!originalPhoto)return {x:0,y:0,w:0,h:0};
+
+ let fit=document.getElementById("photoFit").value;
+
+ let scale=fit==="cover"
+  ?Math.max(c.width/originalPhoto.width,c.height/originalPhoto.height)
+  :Math.min(c.width*.72/originalPhoto.width,c.height*.82/originalPhoto.height);
+
+ let w=originalPhoto.width*scale;
+ let h=originalPhoto.height*scale;
+
+ return {
+  x:(c.width-w)/2,
+  y:(c.height-h)/2,
+  w:w,
+  h:h
+ };
+}
+
+/* AI BACKGROUND REMOVAL */
 
 async function removePhotoBackground(){
  if(!originalPhoto){
@@ -496,12 +553,24 @@ async function removePhotoBackground(){
 
   cutout.onload=()=>{
    photo=cutout;
+
+   editCanvas=document.createElement("canvas");
+   editCanvas.width=1280;
+   editCanvas.height=720;
+
+   let eg=editCanvas.getContext("2d");
+   let r=getPhotoRect();
+
+   eg.drawImage(cutout,r.x,r.y,r.w,r.h);
+
    drawPreview();
-   status.textContent="AI background removal complete!";
+   status.textContent="AI removal complete! Restore Brush se missing parts wapas lao.";
+   URL.revokeObjectURL(resultUrl);
   };
 
   cutout.onerror=()=>{
    status.textContent="AI result open nahi hua.";
+   URL.revokeObjectURL(resultUrl);
   };
 
   cutout.src=resultUrl;
@@ -512,10 +581,105 @@ async function removePhotoBackground(){
  }
 }
 
+/* RESTORE AND ERASER BRUSH */
+
+function setBrushMode(mode){
+ brushMode=mode;
+
+ document.getElementById("aiStatus").textContent=
+  mode==="restore"
+  ?"Restore Brush selected. Missing hissa paint karo."
+  :"Eraser Brush selected. Unwanted hissa mitaao.";
+}
+
+function prepareEditedPhoto(){
+ if(!editCanvas || !originalPhoto)return;
+
+ let temp=document.createElement("canvas");
+ temp.width=editCanvas.width;
+ temp.height=editCanvas.height;
+
+ let g=temp.getContext("2d");
+ g.drawImage(editCanvas,0,0);
+
+ editCanvas.width=1280;
+ editCanvas.height=720;
+
+ let eg=editCanvas.getContext("2d");
+ eg.drawImage(temp,0,0);
+}
+
+function brushPaint(e){
+ if(!editCanvas || !originalPhoto)return;
+
+ let c=document.getElementById("preview");
+ let rect=c.getBoundingClientRect();
+
+ let x=(e.clientX-rect.left)*(c.width/rect.width);
+ let y=(e.clientY-rect.top)*(c.height/rect.height);
+
+ let size=Number(document.getElementById("brushSize").value);
+ let g=editCanvas.getContext("2d");
+
+ g.save();
+ g.beginPath();
+ g.arc(x,y,size/2,0,Math.PI*2);
+ g.clip();
+
+ if(brushMode==="restore"){
+  let r=getPhotoRect();
+  g.globalCompositeOperation="source-over";
+  g.drawImage(originalPhoto,r.x,r.y,r.w,r.h);
+ }else{
+  g.globalCompositeOperation="destination-out";
+  g.fillStyle="black";
+  g.fillRect(x-size,y-size,size*2,size*2);
+ }
+
+ g.restore();
+ drawPreview();
+}
+
+function brushStart(e){
+ if(!editCanvas || !originalPhoto){
+  document.getElementById("aiStatus").textContent="Pehle AI Remove Background karo, phir brush use karo.";
+  return;
+ }
+
+ isPainting=true;
+ document.getElementById("preview").setPointerCapture(e.pointerId);
+ brushPaint(e);
+}
+
+function brushMove(e){
+ if(!isPainting)return;
+ brushPaint(e);
+}
+
+function brushEnd(){
+ isPainting=false;
+}
+
+const previewCanvas=document.getElementById("preview");
+
+previewCanvas.addEventListener("pointerdown",brushStart);
+previewCanvas.addEventListener("pointermove",brushMove);
+previewCanvas.addEventListener("pointerup",brushEnd);
+previewCanvas.addEventListener("pointercancel",brushEnd);
+previewCanvas.addEventListener("lostpointercapture",brushEnd);
+
+document.getElementById("brushSize").addEventListener("input",e=>{
+ document.getElementById("brushValue").textContent=e.target.value;
+});
+
+/* LYRICS */
+
 function updateLyrics(){
  lyricText=document.getElementById("lyrics").value;
  drawPreview();
 }
+
+/* PREVIEW */
 
 function drawPreview(){
  let c=document.getElementById("preview");
@@ -543,7 +707,9 @@ function drawPreview(){
   g.fillRect(0,0,c.width,c.height);
  }
 
- if(photo){
+ if(editCanvas){
+  g.drawImage(editCanvas,0,0,c.width,c.height);
+ }else if(photo){
   let fit=document.getElementById("photoFit").value;
 
   let scale=fit==="cover"
@@ -587,6 +753,8 @@ function drawPreview(){
   });
  }
 }
+
+/* VIDEO RECORDING */
 
 function animateVideo(){
  drawPreview();
@@ -664,7 +832,11 @@ function downloadBlob(blob,name){
  setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 
+/* INITIAL SETUP */
+
 drawPreview();
+loadSelectedBackground();
 </script>
+
 </body>
 </html>
