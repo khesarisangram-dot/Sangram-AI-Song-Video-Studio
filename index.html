@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangram AI Song & Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101322;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:linear-gradient(120deg,#6725b9,#087fbd)}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#eee}
+main{max-width:1100px;margin:auto;padding:15px}
+.panel{background:#1b2035;border:1px solid #343b59;border-radius:13px;padding:16px;margin:14px 0}
+h2{font-size:19px;color:#64d9ff;margin-top:0}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:8px;padding:11px 15px;background:#167ed0;color:white;cursor:pointer;margin:4px}
+button:hover{filter:brightness(1.15)}
+button.red{background:#d43c53}
+button.green{background:#168b58}
+input[type=range]{width:100%;accent-color:#38c8f5}
+input[type=file]{max-width:100%;margin:8px 0}
+textarea{width:100%;min-height:90px;padding:12px;border-radius:8px;background:#101629;color:white;border:1px solid #48516f}
+label{display:block;margin:12px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.key{background:#f5f5f5;color:#111;width:55px;height:115px;border-radius:0 0 8px 8px;margin:2px;font-weight:bold}
+.keys{display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
+#preview{width:100%;max-height:390px;display:block;background:#080b17;border-radius:10px}
+.small{font-size:13px;color:#bbc5dc}
+.status{color:#71e6a4;min-height:20px}
+footer{text-align:center;padding:25px;color:#9ba7c4}
+</style>
+</head>
+<body>
+<header>
+<h1>🎵 Sangram AI Song & Video Studio</h1>
+<p>Record • Create Music • Add Lyrics • Make Video</p>
+</header>
+
+<main>
+<div class="panel">
+<h2>🎙️ 1. Voice Recording</h2>
+<button class="green" onclick="startMic()">Start Microphone</button>
+<button class="red" onclick="stopMic()">Stop Microphone</button>
+<button onclick="startAudioRecording()">Record Song</button>
+<button class="red" onclick="stopAudioRecording()">Stop & Download Audio</button>
+<p class="small">Microphone permission allow karna hoga. Record Song se voice aur music mix record honge.</p>
+<label>Voice Volume</label>
+<input id="voiceVol" type="range" min="0" max="2" step=".05" value="1" oninput="setVoiceVolume(this.value)">
+</div>
+
+<div class="panel">
+<h2>🎹 2. Piano / Tune Maker</h2>
+<p class="small">Keyboard buttons dabakar apni tune banao.</p>
+<div class="keys" id="keys"></div>
+<label>Instrument sound</label>
+<select id="instrument">
+<option value="sine">Soft Piano</option>
+<option value="triangle">Warm Keyboard</option>
+<option value="square">Electronic</option>
+<option value="sawtooth">Synth</option>
+</select>
+<label>Music Volume</label>
+<input id="musicVol" type="range" min="0" max="1.5" step=".05" value=".65" oninput="setMusicVolume(this.value)">
+</div>
+
+<div class="panel">
+<h2>🥁 3. Beat Maker</h2>
+<button class="green" id="beatButton" onclick="toggleBeat()">▶ Start Drum Beat</button>
+<label>Beat Speed (BPM)</label>
+<input id="bpm" type="range" min="60" max="180" value="100" oninput="showBpm(this.value)">
+<div id="bpmText">100 BPM</div>
+<label>Beat Volume</label>
+<input id="beatVol" type="range" min="0" max="1.5" step=".05" value=".5">
+</div>
+
+<div class="panel">
+<h2>🎚️ 4. Voice Effects</h2>
+<div class="grid">
+<div>
+<label>Echo</label>
+<input id="echo" type="range" min="0" max=".8" step=".05" value=".2">
+</div>
+<div>
+<label>Reverb / Space</label>
+<input id="reverb" type="range" min="0" max=".8" step=".05" value=".2">
+</div>
+</div>
+<p class="small">Effects microphone aur keyboard ki sound par apply honge.</p>
+</div>
+
+<div class="panel">
+<h2>✍️ 5. Song Lyrics</h2>
+<textarea id="lyrics" placeholder="Yahan apne gaane ke lyrics likho..."></textarea>
+<label>Lyrics Colour</label>
+<select id="lyricColor">
+<option value="white">White</option>
+<option value="yellow">Yellow</option>
+<option value="#65eaff">Blue</option>
+<option value="#ff8bc2">Pink</option>
+</select>
+<button onclick="updateLyrics()">Show Lyrics on Video</button>
+</div>
+
+<div class="panel">
+<h2>🖼️ 6. Photo & Background</h2>
+<label>Apni photo upload karo</label>
+<input type="file" id="photoInput" accept="image/*">
+<label>Background select karo</label>
+<select id="background" onchange="drawPreview()">
+<option value="#182b50">Blue Studio</option>
+<option value="#54234e">Purple Studio</option>
+<option value="#174b37">Green Garden</option>
+<option value="#a34d25">Sunset</option>
+<option value="#111827">Dark Stage</option>
+<option value="#8c9eae">Sky</option>
+</select>
+<p class="small">Photo video ke background ke upar display hogi. Ye automatic AI background removal nahi hai.</p>
+</div>
+
+<div class="panel">
+<h2>🎬 7. Video Studio</h2>
+<canvas id="preview" width="1280" height="720"></canvas>
+<button onclick="drawPreview()">Refresh Preview</button>
+<button class="green" onclick="startVideo()">● Start Video Recording</button>
+<button class="red" onclick="stopVideo()">■ Stop & Download Video</button>
+<p class="small">Video me photo, selected background aur lyrics ke saath live mixed music record hoga.</p>
+</div>
+
+<div class="panel">
+<h2>📥 8. Download</h2>
+<p class="status" id="status">Studio ready. Start Microphone ya piano se shuru karo.</p>
+<p class="small">Audio recording WebM format me aur video recording supported browser format me download hogi.</p>
+</div>
+</main>
+<footer>Sangram AI Song & Video Studio</footer>
+
+<script>
+let ctx=null, master=null, voiceGain=null, musicGain=null;
+let delay=null, delayGain=null, convolver=null, reverbGain=null;
+let mediaDest=null, micStream=null, micSource=null;
+let audioRecorder=null, videoRecorder=null;
+let audioChunks=[], videoChunks=[];
+let beatTimer=null, beatStep=0, beatOn=false;
+let photo=null, lyricText="";
+let videoCanvasStream=null, animationFrame=null;
+
+function initAudio(){
+ if(ctx)return;
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ master=ctx.createGain();
+ voiceGain=ctx.createGain();
+ musicGain=ctx.createGain();
+ delay=ctx.createDelay(1);
+ delay.delayTime.value=.28;
+ delayGain=ctx.createGain();
+ delayGain.gain.value=.2;
+ convolver=ctx.createConvolver();
+ let length=ctx.sampleRate*1.5;
+ let impulse=ctx.createBuffer(2,length,ctx.sampleRate);
+ for(let c=0;c<2;c++){
+  let data=impulse.getChannelData(c);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
+ }
+ convolver.buffer=impulse;
+ reverbGain=ctx.createGain();
+ reverbGain.gain.value=.2;
+ mediaDest=ctx.createMediaStreamDestination();
+
+ voiceGain.connect(master);
+ musicGain.connect(master);
+ master.connect(ctx.destination);
+ master.connect(mediaDest);
+
+ master.connect(delay);
+ delay.connect(delayGain);
+ delayGain.connect(master);
+
+ master.connect(convolver);
+ convolver.connect(reverbGain);
+ reverbGain.connect(master);
+}
+function setVoiceVolume(v){if(voiceGain)voiceGain.gain.value=Number(v)}
+function setMusicVolume(v){if(musicGain)musicGain.gain.value=Number(v)}
+async function startMic(){
+ try{
+  initAudio();
+  await ctx.resume();
+  if(micStream)return;
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  micSource=ctx.createMediaStreamSource(micStream);
+  micSource.connect(voiceGain);
+  document.getElementById("status").textContent="Microphone connected!";
+ }catch(e){alert("Microphone permission nahi mila. Browser permission check karo.")}
+}
+function stopMic(){
+ if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;micSource=null}
+ document.getElementById("status").textContent="Microphone stopped.";
+}
+function startAudioRecording(){
+ initAudio();
+ if(audioRecorder&&audioRecorder.state==="recording")return;
+ audioChunks=[];
+ audioRecorder=new MediaRecorder(mediaDest.stream);
+ audioRecorder.ondataavailable=e=>{if(e.data.size)audioChunks.push(e.data)};
+ audioRecorder.onstop=()=>{
+  let blob=new Blob(audioChunks,{type:audioRecorder.mimeType||"audio/webm"});
+  downloadBlob(blob,"sangram-song.webm");
+  document.getElementById("status").textContent="Audio downloaded!";
+ };
+ audioRecorder.start();
+ document.getElementById("status").textContent="Song recording started.";
+}
+function stopAudioRecording(){
+ if(audioRecorder&&audioRecorder.state==="recording")audioRecorder.stop();
+}
+function playNote(freq){
+ initAudio();
+ ctx.resume();
+ let osc=ctx.createOscillator();
+ let gain=ctx.createGain();
+ osc.type=document.getElementById("instrument").value;
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.0001,ctx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.35,ctx.currentTime+.02);
+ gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.8);
+ osc.connect(gain);gain.connect(musicGain);
+ osc.start();osc.stop(ctx.currentTime+.82);
+}
+const notes=[
+ ["C",261.63],["D",293.66],["E",329.63],["F",349.23],
+ ["G",392],["A",440],["B",493.88],["C5",523.25],
+ ["D5",587.33],["E5",659.25],["F5",698.46],["G5",783.99]
+];
+notes.forEach(n=>{
+ let b=document.createElement("button");
+ b.className="key";b.textContent=n[0];
+ b.onclick=()=>playNote(n[1]);
+ document.getElementById("keys").appendChild(b);
+});
+function drum(freq,duration,type="sine",vol=.5){
+ initAudio();
+ let osc=ctx.createOscillator(),g=ctx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime);
+ if(freq<100)osc.frequency.exponentialRampToValueAtTime(35,ctx.currentTime+duration);
+ g.gain.setValueAtTime(vol*Number(document.getElementById("beatVol").value),ctx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+ osc.connect(g);g.connect(musicGain);
+ osc.start();osc.stop(ctx.currentTime+duration);
+}
+function beat(){
+ if(beatStep%4===0)drum(110,.22,"sine",.9);
+ if(beatStep%4===2)drum(180,.12,"triangle",.55);
+ if(beatStep%2===0)drum(800,.045,"square",.15);
+ beatStep++;
+}
+function toggleBeat(){
+ initAudio();ctx.resume();
+ if(beatOn){
+  clearInterval(beatTimer);beatOn=false;
+  document.getElementById("beatButton").textContent="▶ Start Drum Beat";
+ }else{
+  beatOn=true;beatStep=0;
+  beat();setBeatTimer();
+  document.getElementById("beatButton").textContent="■ Stop Drum Beat";
+ }
+}
+function setBeatTimer(){
+ if(beatTimer)clearInterval(beatTimer);
+ if(beatOn){
+  let bpm=Number(document.getElementById("bpm").value);
+  beatTimer=setInterval(beat,60000/bpm/2);
+ }
+}
+document.getElementById("bpm").addEventListener("input",e=>{
+ showBpm(e.target.value);if(beatOn)setBeatTimer();
+});
+function showBpm(v){document.getElementById("bpmText").textContent=v+" BPM"}
+document.getElementById("echo").addEventListener("input",e=>{
+ initAudio();delayGain.gain.value=Number(e.target.value);
+});
+document.getElementById("reverb").addEventListener("input",e=>{
+ initAudio();reverbGain.gain.value=Number(e.target.value);
+});
+document.getElementById("photoInput").addEventListener("change",e=>{
+ let file=e.target.files[0];if(!file)return;
+ let url=URL.createObjectURL(file);
+ photo=new Image();
+ photo.onload=drawPreview;
+ photo.src=url;
+});
+function updateLyrics(){
+ lyricText=document.getElementById("lyrics").value;
+ drawPreview();
+}
+function drawPreview(){
+ let c=document.getElementById("preview"),g=c.getContext("2d");
+ g.fillStyle=document.getElementById("background").value;
+ g.fillRect(0,0,c.width,c.height);
+ if(photo){
+  let scale=Math.min(c.width*.72/photo.width,c.height*.82/photo.height);
+  let w=photo.width*scale,h=photo.height*scale;
+  g.drawImage(photo,(c.width-w)/2,(c.height-h)/2,w,h);
+ }
+ let txt=lyricText||document.getElementById("lyrics").value;
+ g.textAlign="center";g.fillStyle=document.getElementById("lyricColor").value;
+ g.font="bold 40px Arial";
+ let words=txt.split(/\s+/),line="",lines=[];
+ words.forEach(word=>{
+  let test=line?line+" "+word:word;
+  if(g.measureText(test).width>c.width-100){lines.push(line);line=word}else line=test;
+ });
+ if(line)lines.push(line);
+ lines.slice(0,3).forEach((l,i)=>g.fillText(l,c.width/2,c.height-100+(i*48)));
+}
+function animateVideo(){
+ drawPreview();
+ animationFrame=requestAnimationFrame(animateVideo);
+}
+function startVideo(){
+ initAudio();
+ if(videoRecorder&&videoRecorder.state==="recording")return;
+ let canvas=document.getElementById("preview");
+ animateVideo();
+ videoCanvasStream=canvas.captureStream(30);
+ let tracks=[...videoCanvasStream.getVideoTracks(),...mediaDest.stream.getAudioTracks()];
+ let combined=new MediaStream(tracks);
+ let type=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?
+  "video/webm;codecs=vp9,opus":"video/webm";
+ videoChunks=[];
+ videoRecorder=new MediaRecorder(combined,{mimeType:type});
+ videoRecorder.ondataavailable=e=>{if(e.data.size)videoChunks.push(e.data)};
+ videoRecorder.onstop=()=>{
+  let blob=new Blob(videoChunks,{type:videoRecorder.mimeType});
+  downloadBlob(blob,"sangram-music-video.webm");
+  if(animationFrame)cancelAnimationFrame(animationFrame);
+  if(videoCanvasStream)videoCanvasStream.getTracks().forEach(t=>t.stop());
+  document.getElementById("status").textContent="Video downloaded!";
+ };
+ videoRecorder.start();
+ document.getElementById("status").textContent="Video recording started.";
+}
+function stopVideo(){
+ if(videoRecorder&&videoRecorder.state==="recording")videoRecorder.stop();
+}
+function downloadBlob(blob,name){
+ let url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+drawPreview();
+</script>
+</body>
+</html>
