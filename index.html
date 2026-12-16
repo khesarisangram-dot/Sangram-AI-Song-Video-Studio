@@ -7,829 +7,412 @@
 <title>Sangram AI Song & Video Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101322;color:#fff;font-family:Arial,sans-serif}
-header{padding:25px 15px;text-align:center;background:linear-gradient(120deg,#6725b9,#087fbd)}
-header h1{margin:0;font-size:26px}
-header p{color:#eee;margin:9px 0 0}
-main{max-width:1150px;margin:auto;padding:15px}
-.panel{background:#1b2035;border:1px solid #343b59;border-radius:14px;padding:17px;margin:14px 0}
-h2{font-size:19px;color:#64d9ff;margin-top:0}
-button,input,select,textarea{font:inherit}
-button{border:0;border-radius:8px;padding:11px 15px;background:#167ed0;color:white;cursor:pointer;margin:4px}
-button:hover{filter:brightness(1.15)}
-button.green{background:#168b58}
-button.red{background:#d43c53}
-input[type=range]{width:100%;accent-color:#38c8f5}
-input[type=file]{max-width:100%;margin:9px 0}
-select{max-width:100%;padding:10px;border-radius:7px;background:#101629;color:white;border:1px solid #48516f;width:100%}
-textarea{width:100%;min-height:90px;padding:12px;border-radius:8px;background:#101629;color:white;border:1px solid #48516f}
-label{display:block;margin:13px 0 6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.keys{display:flex;justify-content:center;flex-wrap:wrap;gap:3px}
-.key{background:#f5f5f5;color:#111;width:55px;height:115px;border-radius:0 0 8px 8px;margin:2px;font-weight:bold}
-#preview{width:100%;max-height:520px;display:block;background:#080b17;border-radius:10px;touch-action:none;cursor:crosshair}
-.small{font-size:13px;color:#bbc5dc;line-height:1.6}
-.status{color:#71e6a4;min-height:20px;line-height:1.5}
-footer{text-align:center;padding:25px;color:#9ba7c4}
-hr{border:0;border-top:1px solid #343b59;margin:18px 0}
-@media(max-width:600px){
- header h1{font-size:21px}
- .panel{padding:13px}
- button{padding:10px;font-size:14px}
- .key{width:42px;height:90px}
-}
+body{margin:0;background:#0c1224;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px;background:#151f3a}
+header h1{margin:0 0 8px}
+header p{color:#c5cee4;margin:0}
+main{max-width:1200px;margin:auto;padding:15px;display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+.panel{background:#17223d;border:1px solid #344363;border-radius:14px;padding:15px;min-width:0}
+h2{font-size:19px;margin-top:0}
+h3{font-size:15px;color:#b9d6ff;margin-top:20px}
+label{display:block;color:#c5cee4;font-size:13px;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:10px;background:#0c1730;color:white;border:1px solid #435477;border-radius:8px}
+button{padding:10px 12px;border:0;border-radius:8px;background:#7558ef;color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:#354768}
+button.green{background:#078a7b}
+button.red{background:#b83d58}
+button:disabled{opacity:.5}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+.row>*{flex:1}
+canvas{width:100%;height:auto;background:#101a30;border-radius:10px;border:1px solid #435477;margin-top:12px;touch-action:none}
+#bgGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.bg{padding:0;background:#101a30;border:2px solid transparent;overflow:hidden}
+.bg.active{border-color:#28d7bd}
+.bg img{width:100%;height:75px;object-fit:cover;display:block}
+.bg span{display:block;padding:6px;font-size:11px}
+.status{background:#0c1730;border:1px solid #344363;border-radius:8px;padding:10px;font-size:12px;color:#d4e1ff;margin-top:10px;min-height:35px}
+.small{font-size:12px;color:#b4c1dc;line-height:1.5}
+audio{width:100%;margin-top:10px}
+footer{text-align:center;padding:20px;color:#9eaccb}
+@media(max-width:800px){main{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🎵 Sangram AI Song & Video Studio</h1>
-<p>Record • Create Music • Real Photo Backgrounds • Make Video</p>
+<p>AI Photo Background • Voice Recording • Music Maker • Video Studio</p>
 </header>
 
 <main>
-
 <section class="panel">
-<h2>🎙️ 1. Voice Recording</h2>
-<button class="green" onclick="startMic()">Start Microphone</button>
-<button class="red" onclick="stopMic()">Stop Microphone</button>
-<button onclick="startAudioRecording()">Record Song</button>
-<button class="red" onclick="stopAudioRecording()">Stop & Download Audio</button>
-<label>Voice Volume</label>
-<input id="voiceVol" type="range" min="0" max="2" step=".05" value="1">
-<p class="small">Microphone permission allow karna zaroori hai.</p>
-</section>
+<h2>🎬 Photo & Background Studio</h2>
 
-<section class="panel">
-<h2>🎹 2. Piano / Tune Maker</h2>
-<div class="keys" id="keys"></div>
-<label>Instrument Sound</label>
-<select id="instrument">
-<option value="sine">Soft Piano</option>
-<option value="triangle">Warm Keyboard</option>
-<option value="square">Electronic</option>
-<option value="sawtooth">Synth</option>
-</select>
-<label>Music Volume</label>
-<input id="musicVol" type="range" min="0" max="1.5" step=".05" value=".65">
-</section>
-
-<section class="panel">
-<h2>🥁 3. Beat Maker</h2>
-<button class="green" id="beatButton" onclick="toggleBeat()">▶ Start Drum Beat</button>
-<label>Beat Speed (BPM)</label>
-<input id="bpm" type="range" min="60" max="180" value="100">
-<div id="bpmText">100 BPM</div>
-<label>Beat Volume</label>
-<input id="beatVol" type="range" min="0" max="1.5" step=".05" value=".5">
-</section>
-
-<section class="panel">
-<h2>🎚️ 4. Voice Effects</h2>
-<label>Echo</label>
-<input id="echo" type="range" min="0" max=".8" step=".05" value=".2">
-<label>Reverb</label>
-<input id="reverb" type="range" min="0" max=".8" step=".05" value=".2">
-</section>
-
-<section class="panel">
-<h2>✍️ 5. Song Lyrics</h2>
-<textarea id="lyrics" placeholder="Yahan apne gaane ke lyrics likho..."></textarea>
-<label>Lyrics Colour</label>
-<select id="lyricColor">
-<option value="white">White</option>
-<option value="yellow">Yellow</option>
-<option value="#65eaff">Blue</option>
-<option value="#ff8bc2">Pink</option>
-</select>
-<button onclick="updateLyrics()">Show Lyrics on Video</button>
-</section>
-
-<section class="panel">
-<h2>🖼️ 6. Real Photo Background Studio</h2>
-
-<label>Apni Photo Upload Karo</label>
+<label>Upload your photo</label>
 <input type="file" id="photoInput" accept="image/*">
 
-<label>Real Background Select Karo</label>
-<select id="background">
-<option value="sea">🌊 Sea Beach & Coconut Trees</option>
-<option value="mountain">🏔️ Misty Mountain</option>
-<option value="flower">🌺 Flower Garden</option>
-<option value="rose">🌹 Rose Garden</option>
-<option value="butterfly">🦋 Butterfly Garden</option>
-<option value="forest">🌳 Green Forest</option>
-<option value="sunset">🌅 Sunset</option>
-<option value="mandap">💐 Wedding Mandap</option>
-<option value="palace">🏰 Wedding Palace</option>
-<option value="stage">💍 Wedding Stage</option>
-<option value="sky">☁️ Blue Sky</option>
-<option value="bigpark">🌳 Big Green Public Park</option>
-<option value="flowerpark">🌸 Big Flower Park</option>
-<option value="lakepark">⛲ Lake & Fountain Park</option>
-<option value="waterfall">🏞️ Waterfall</option>
-<option value="tulip">🌷 Tulip Garden</option>
-<option value="garden">🌿 Botanical Garden</option>
-<option value="wedding">💒 Luxury Wedding Decor</option>
-<option value="citypark">🌲 City Garden</option>
-<option value="custom">📷 Upload My Background</option>
-</select>
+<div class="row">
+<button class="green" id="removeBtn">✨ AI Remove Background</button>
+<button class="secondary" id="restoreBtn">Restore Original</button>
+</div>
 
-<label>Upload Your Own Background Photo</label>
-<input type="file" id="backgroundInput" accept="image/*">
+<p class="small">AI background removal ke liye internet connection zaroori hai.</p>
 
-<label>Photo Size</label>
-<select id="photoFit">
-<option value="contain">Show Full Photo</option>
-<option value="cover">Fill Screen</option>
-</select>
+<h3>🌄 Real Photo Backgrounds</h3>
+<div id="bgGrid"></div>
 
-<label>Photo Zoom</label>
-<input id="photoZoom" type="range" min=".5" max="2" step=".05" value="1">
+<label>Upload your own background</label>
+<input type="file" id="customBg" accept="image/*">
 
-<label>Photo Horizontal Position</label>
-<input id="photoX" type="range" min="-400" max="400" value="0">
+<div class="row">
+<div><label>Zoom</label><input id="zoom" type="range" min=".2" max="2.5" step=".05" value="1"></div>
+<div><label>Brightness</label><input id="bright" type="range" min="50" max="160" value="100"></div>
+<div><label>Contrast</label><input id="contrast" type="range" min="50" max="160" value="100"></div>
+</div>
 
-<label>Photo Vertical Position</label>
-<input id="photoY" type="range" min="-300" max="300" value="0">
+<h3>✍️ Song Lyrics / Title</h3>
+<textarea id="lyrics" rows="3" placeholder="Apne song ke lyrics yahan likho..."></textarea>
+<div class="row">
+<div><label>Text size</label><input id="textSize" type="range" min="16" max="60" value="30"></div>
+<div><label>Text position</label>
+<select id="textPosition">
+<option value="bottom">Bottom</option>
+<option value="top">Top</option>
+<option value="middle">Middle</option>
+</select></div>
+</div>
 
-<button class="green" onclick="removePhotoBackground()">✨ AI Remove Background</button>
-<button onclick="resetPhoto()">Reset Original Photo</button>
-<button onclick="drawPreview()">Refresh Preview</button>
+<canvas id="canvas" width="960" height="600"></canvas>
 
-<hr>
-<h2>🖌️ Restore & Eraser Brush</h2>
-<button class="green" onclick="setBrushMode('restore')">Restore Brush</button>
-<button class="red" onclick="setBrushMode('erase')">Eraser Brush</button>
-<label>Brush Size: <span id="brushValue">35</span></label>
-<input id="brushSize" type="range" min="5" max="150" value="35">
-<p class="small">AI se haath ya ungli cut ho jaye to Restore Brush se us jagah paint karo. Eraser se extra part hata sakte ho.</p>
+<div class="row">
+<button class="secondary" id="rotateLeft">↶ Rotate</button>
+<button class="secondary" id="rotateRight">↷ Rotate</button>
+<button class="secondary" id="flip">⇋ Flip</button>
+</div>
 
-<p class="status" id="aiStatus">Photo upload karo.</p>
-<p class="small">Background images internet se load hongi. Agar koi image load na ho to apni background photo upload kar sakte ho.</p>
+<div class="row">
+<button class="green" id="download">Download PNG</button>
+<button id="startVideo">● Start Video</button>
+<button class="red" id="stopVideo" disabled>■ Stop Video</button>
+</div>
+
+<div class="status" id="photoStatus">Photo studio ready.</div>
 </section>
 
 <section class="panel">
-<h2>🎬 7. Video Studio</h2>
-<canvas id="preview" width="1280" height="720"></canvas>
-<button onclick="drawPreview()">Refresh Preview</button>
-<button class="green" onclick="startVideo()">● Start Video Recording</button>
-<button class="red" onclick="stopVideo()">■ Stop & Download Video</button>
-</section>
+<h2>🎙️ Voice & Music Studio</h2>
 
-<section class="panel">
-<h2>📥 8. Download</h2>
-<p class="status" id="status">Studio ready.</p>
-<p class="small">Audio aur video WebM format mein download honge.</p>
-</section>
+<h3>Voice Recording</h3>
+<div class="row">
+<button class="green" id="recordVoice">● Start Recording</button>
+<button class="red" id="stopVoice" disabled>■ Stop</button>
+</div>
+<audio id="audioPlayback" controls></audio>
+<div class="status" id="voiceStatus">Microphone ready.</div>
 
+<h3>🎹 Piano / Tune Maker</h3>
+<label>Select Note</label>
+<select id="note">
+<option value="261.63">C</option>
+<option value="293.66">D</option>
+<option value="329.63">E</option>
+<option value="349.23">F</option>
+<option value="392">G</option>
+<option value="440">A</option>
+<option value="493.88">B</option>
+<option value="523.25">C5</option>
+</select>
+<label>Duration</label>
+<input id="duration" type="number" min=".1" max="4" step=".1" value=".5">
+<button id="playNote">▶ Play Note</button>
+
+<div class="row">
+<button class="secondary piano" data-f="261.63">C</button>
+<button class="secondary piano" data-f="293.66">D</button>
+<button class="secondary piano" data-f="329.63">E</button>
+<button class="secondary piano" data-f="349.23">F</button>
+<button class="secondary piano" data-f="392">G</button>
+<button class="secondary piano" data-f="440">A</button>
+<button class="secondary piano" data-f="493.88">B</button>
+</div>
+
+<h3>🥁 Drum Beat Maker</h3>
+<label>BPM: <span id="bpmValue">100</span></label>
+<input id="bpm" type="range" min="50" max="180" value="100">
+<div class="row">
+<button class="green" id="startBeat">▶ Start Beat</button>
+<button class="red" id="stopBeat" disabled>■ Stop Beat</button>
+</div>
+
+<h3>🎚️ Sound Effects</h3>
+<label>Volume</label>
+<input id="volume" type="range" min="0" max="1" step=".01" value=".8">
+<label>Echo</label>
+<input id="echo" type="range" min="0" max=".8" step=".01" value="0">
+<label>Reverb</label>
+<input id="reverb" type="range" min="0" max=".8" step=".01" value="0">
+
+<div class="status" id="musicStatus">Music studio ready.</div>
+</section>
 </main>
-<footer>Sangram AI Song & Video Studio</footer>
 
-<script>
-const $ = id => document.getElementById(id);
+<footer>© Sangram AI Song & Video Studio</footer>
 
-let ctx=null,master=null,voiceGain=null,musicGain=null;
-let delay=null,delayGain=null,convolver=null,reverbGain=null;
-let mediaDest=null,micStream=null,micSource=null;
-let audioRecorder=null,videoRecorder=null;
-let audioChunks=[],videoChunks=[];
-let beatTimer=null,beatStep=0,beatOn=false;
-let photo=null,originalPhoto=null,bgImage=null,customBg=null;
-let lyricText="",editCanvas=null,brushMode="restore",isPainting=false;
-let videoCanvasStream=null,animationFrame=null;
+<script type="module">
+const $=id=>document.getElementById(id);
+const canvas=$("canvas"),ctx=canvas.getContext("2d");
 
-const backgrounds={
-sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=90",
-mountain:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=90",
-flower:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1920&q=90",
-rose:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1920&q=90",
-butterfly:"https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?auto=format&fit=crop&w=1920&q=90",
-forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=90",
-sunset:"https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=1920&q=90",
-mandap:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=90",
-palace:"https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=90",
-stage:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=90",
-sky:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=90",
-bigpark:"https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1920&q=90",
-flowerpark:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1920&q=90",
-lakepark:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=90",
-waterfall:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1920&q=90",
-tulip:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1920&q=90",
-garden:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1920&q=90",
-wedding:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=90",
-citypark:"https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1920&q=90"
-};
-
-function setStatus(message){
- $("status").textContent=message;
-}
-
-function initAudio(){
- if(ctx)return;
- ctx=new(window.AudioContext||window.webkitAudioContext)();
-
- master=ctx.createGain();
- voiceGain=ctx.createGain();
- musicGain=ctx.createGain();
-
- voiceGain.gain.value=+$("voiceVol").value;
- musicGain.gain.value=+$("musicVol").value;
-
- delay=ctx.createDelay(1);
- delay.delayTime.value=.28;
- delayGain=ctx.createGain();
- delayGain.gain.value=+$("echo").value;
-
- convolver=ctx.createConvolver();
- const length=ctx.sampleRate*1.5;
- const impulse=ctx.createBuffer(2,length,ctx.sampleRate);
-
- for(let ch=0;ch<2;ch++){
-  const data=impulse.getChannelData(ch);
-  for(let i=0;i<length;i++){
-   data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
-  }
- }
- convolver.buffer=impulse;
-
- reverbGain=ctx.createGain();
- reverbGain.gain.value=+$("reverb").value;
-
- mediaDest=ctx.createMediaStreamDestination();
-
- voiceGain.connect(master);
- musicGain.connect(master);
-
- voiceGain.connect(delay);
- musicGain.connect(delay);
- delay.connect(delayGain);
- delayGain.connect(master);
-
- voiceGain.connect(convolver);
- musicGain.connect(convolver);
- convolver.connect(reverbGain);
- reverbGain.connect(master);
-
- master.connect(ctx.destination);
- master.connect(mediaDest);
-}
-
-$("voiceVol").oninput=e=>{
- if(voiceGain)voiceGain.gain.value=+e.target.value;
-};
-$("musicVol").oninput=e=>{
- if(musicGain)musicGain.gain.value=+e.target.value;
-};
-$("echo").oninput=e=>{
- initAudio();delayGain.gain.value=+e.target.value;
-};
-$("reverb").oninput=e=>{
- initAudio();reverbGain.gain.value=+e.target.value;
-};
-$("bpm").oninput=e=>{
- $("bpmText").textContent=e.target.value+" BPM";
- if(beatOn)setBeatTimer();
-};
-
-async function startMic(){
- try{
-  initAudio();
-  await ctx.resume();
-  if(micStream)return;
-  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  micSource=ctx.createMediaStreamSource(micStream);
-  micSource.connect(voiceGain);
-  setStatus("Microphone connected!");
- }catch(e){
-  alert("Microphone permission allow karo. Website HTTPS par honi chahiye.");
- }
-}
-
-function stopMic(){
- if(micStream){
-  micStream.getTracks().forEach(t=>t.stop());
-  micStream=null;
-  micSource=null;
- }
- setStatus("Microphone stopped.");
-}
-
-function startAudioRecording(){
- initAudio();
- ctx.resume();
-
- if(!window.MediaRecorder){
-  alert("Audio recording supported nahi hai.");
-  return;
- }
- if(audioRecorder&&audioRecorder.state==="recording")return;
-
- audioChunks=[];
- audioRecorder=new MediaRecorder(mediaDest.stream);
-
- audioRecorder.ondataavailable=e=>{
-  if(e.data.size)audioChunks.push(e.data);
- };
- audioRecorder.onstop=()=>{
-  if(!audioChunks.length){
-   setStatus("Audio recording empty hai.");
-   return;
-  }
-  downloadBlob(new Blob(audioChunks,{type:audioRecorder.mimeType}),"sangram-song.webm");
-  setStatus("Song downloaded!");
- };
- audioRecorder.start();
- setStatus("Song recording started.");
-}
-
-function stopAudioRecording(){
- if(audioRecorder&&audioRecorder.state==="recording"){
-  audioRecorder.stop();
- }else{
-  setStatus("Pehle song recording start karo.");
- }
-}
-
-function playNote(freq){
- initAudio();
- ctx.resume();
-
- const osc=ctx.createOscillator();
- const gain=ctx.createGain();
-
- osc.type=$("instrument").value;
- osc.frequency.value=freq;
-
- gain.gain.setValueAtTime(.0001,ctx.currentTime);
- gain.gain.exponentialRampToValueAtTime(.35,ctx.currentTime+.02);
- gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.8);
-
- osc.connect(gain);
- gain.connect(musicGain);
- osc.start();
- osc.stop(ctx.currentTime+.82);
-}
-
-const notes=[
- ["C",261.63],["D",293.66],["E",329.63],["F",349.23],
- ["G",392],["A",440],["B",493.88],["C5",523.25],
- ["D5",587.33],["E5",659.25],["F5",698.46],["G5",783.99]
+const backgrounds=[
+["Sea Beach","https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1920&q=85"],
+["Mountain","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85"],
+["Flower Garden","https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1920&q=85"],
+["Rose Garden","https://images.unsplash.com/photo-1494972308805-463bc619d34b?auto=format&fit=crop&w=1920&q=85"],
+["Butterfly Garden","https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=85"],
+["Sunset","https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1920&q=85"],
+["Green Forest","https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=85"],
+["Wedding Mandap","https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=85"],
+["Royal Palace","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=85"],
+["Green Park","https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1920&q=85"],
+["Flower Park Fountain","https://images.unsplash.com/photo-1777734317642-93547f294130?auto=format&fit=crop&w=1920&q=85"],
+["Lake & Trees","https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85"]
 ];
 
-notes.forEach(n=>{
+let original=null,subject=null,bg=null,custom=null;
+let x=480,y=300,angle=0,flipped=false;
+let ac=null,master=null,delay=null,delayGain=null,feedback=null;
+let recorder=null,videoRecorder=null,beatTimer=null;
+let chunks=[],videoChunks=[];
+
+function loadImage(src){
+ return new Promise((resolve,reject)=>{
+  const im=new Image();im.crossOrigin="anonymous";
+  im.onload=()=>resolve(im);im.onerror=reject;im.src=src;
+ });
+}
+function cover(im){
+ const s=Math.max(960/im.width,600/im.height);
+ const w=im.width*s,h=im.height*s;
+ ctx.drawImage(im,(960-w)/2,(600-h)/2,w,h);
+}
+function draw(){
+ ctx.clearRect(0,0,960,600);
+ if(custom||bg)cover(custom||bg);
+ else{
+  const g=ctx.createLinearGradient(0,0,960,600);
+  g.addColorStop(0,"#29416b");g.addColorStop(1,"#10172a");
+  ctx.fillStyle=g;ctx.fillRect(0,0,960,600);
+  ctx.fillStyle="white";ctx.font="28px Arial";ctx.textAlign="center";
+  ctx.fillText("Upload photo and select background",480,300);
+ }
+ if(subject){
+  const scale=Number($("zoom").value);
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle*Math.PI/180);
+  ctx.scale(flipped?-1:1,1);
+  ctx.filter=`brightness(${$("bright").value}%) contrast(${$("contrast").value}%)`;
+  ctx.drawImage(subject,-subject.width*scale/2,-subject.height*scale/2,subject.width*scale,subject.height*scale);
+  ctx.restore();ctx.filter="none";
+ }
+ const words=$("lyrics").value.trim();
+ if(words){
+  ctx.save();ctx.textAlign="center";
+  ctx.font=`bold ${$("textSize").value}px Arial`;
+  ctx.lineWidth=5;ctx.strokeStyle="#000b";ctx.fillStyle="white";
+  const lines=words.split("\n").slice(0,4);
+  const lh=Number($("textSize").value)*1.3;
+  let start=$("textPosition").value==="top"?55:$("textPosition").value==="middle"?300-(lines.length-1)*lh/2:565-(lines.length-1)*lh;
+  lines.forEach((line,i)=>{ctx.strokeText(line,480,start+i*lh);ctx.fillText(line,480,start+i*lh);});
+  ctx.restore();
+ }
+}
+function status(msg){$("photoStatus").textContent=msg;}
+
+backgrounds.forEach((item,i)=>{
  const b=document.createElement("button");
- b.className="key";
- b.textContent=n[0];
- b.onclick=()=>playNote(n[1]);
- $("keys").appendChild(b);
+ b.className="bg"+(i===0?" active":"");
+ b.innerHTML=`<img loading="lazy" src="${item[1]}" alt="${item[0]}"><span>${item[0]}</span>`;
+ b.onclick=async()=>{
+  status("Background loading...");
+  try{
+   const im=await loadImage(item[1]);bg=im;custom=null;
+   document.querySelectorAll(".bg").forEach(el=>el.classList.remove("active"));
+   b.classList.add("active");draw();status(item[0]+" selected.");
+  }catch(e){status("Background load nahi hua. Internet check karein.");}
+ };
+ $("bgGrid").appendChild(b);
 });
 
-function drum(freq,duration,type="sine",vol=.5){
- initAudio();
-
- const osc=ctx.createOscillator();
- const g=ctx.createGain();
-
- osc.type=type;
- osc.frequency.setValueAtTime(freq,ctx.currentTime);
-
- if(freq<100){
-  osc.frequency.exponentialRampToValueAtTime(35,ctx.currentTime+duration);
- }
-
- g.gain.setValueAtTime(vol*+$("beatVol").value,ctx.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
-
- osc.connect(g);
- g.connect(musicGain);
- osc.start();
- osc.stop(ctx.currentTime+duration);
-}
-
-function beat(){
- if(beatStep%4===0)drum(110,.22,"sine",.9);
- if(beatStep%4===2)drum(180,.12,"triangle",.55);
- if(beatStep%2===0)drum(800,.045,"square",.15);
- beatStep++;
-}
-
-function toggleBeat(){
- initAudio();
- ctx.resume();
-
- if(beatOn){
-  clearInterval(beatTimer);
-  beatOn=false;
-  $("beatButton").textContent="▶ Start Drum Beat";
- }else{
-  beatOn=true;
-  beatStep=0;
-  beat();
-  setBeatTimer();
-  $("beatButton").textContent="■ Stop Drum Beat";
- }
-}
-
-function setBeatTimer(){
- clearInterval(beatTimer);
- if(beatOn){
-  beatTimer=setInterval(beat,60000/(+$("bpm").value)/2);
- }
-}
-
-/* PHOTO UPLOAD */
-$("photoInput").onchange=e=>{
- const file=e.target.files[0];
- if(!file)return;
-
- const url=URL.createObjectURL(file);
- const img=new Image();
-
- img.onload=()=>{
-  originalPhoto=img;
-  photo=img;
-  editCanvas=null;
-  $("photoZoom").value=1;
-  $("photoX").value=0;
-  $("photoY").value=0;
-  drawPreview();
-  $("aiStatus").textContent="Photo ready!";
-  URL.revokeObjectURL(url);
- };
-
- img.onerror=()=>{
-  $("aiStatus").textContent="Photo open nahi hui.";
-  URL.revokeObjectURL(url);
- };
- img.src=url;
-};
-
-/* CUSTOM BACKGROUND */
-$("backgroundInput").onchange=e=>{
- const file=e.target.files[0];
- if(!file)return;
-
- const url=URL.createObjectURL(file);
- const img=new Image();
-
- img.onload=()=>{
-  customBg=img;
-  bgImage=img;
-  $("background").value="custom";
-  drawPreview();
-  $("aiStatus").textContent="Your background photo loaded!";
-  URL.revokeObjectURL(url);
- };
- img.onerror=()=>{
-  $("aiStatus").textContent="Background photo open nahi hui.";
-  URL.revokeObjectURL(url);
- };
- img.src=url;
-};
-
-/* BACKGROUND LOADING */
-$("background").onchange=loadSelectedBackground;
-
-function loadSelectedBackground(){
- const key=$("background").value;
-
- if(key==="custom"){
-  if(customBg){
-   bgImage=customBg;
-   drawPreview();
-  }else{
-   $("aiStatus").textContent="Pehle apna background upload karo.";
-  }
-  return;
- }
-
- $("aiStatus").textContent="Background photo loading...";
-
- const img=new Image();
- img.crossOrigin="anonymous";
-
- img.onload=()=>{
-  bgImage=img;
-  drawPreview();
-  $("aiStatus").textContent="Background photo loaded!";
- };
-
- img.onerror=()=>{
-  bgImage=null;
-  drawPreview();
-  $("aiStatus").textContent="Background load nahi hua. Apni photo upload karo.";
- };
-
- img.src=backgrounds[key];
-}
-
-function resetPhoto(){
- photo=originalPhoto;
- editCanvas=null;
- drawPreview();
- $("aiStatus").textContent="Original photo restored.";
-}
-
-/* PHOTO POSITION */
-function getPhotoRect(){
- const c=$("preview");
- if(!originalPhoto)return{x:0,y:0,w:0,h:0};
-
- const zoom=+$("photoZoom").value;
- const scale=$("photoFit").value==="cover"
- ?Math.max(c.width/originalPhoto.width,c.height/originalPhoto.height)
- :Math.min(c.width*.72/originalPhoto.width,c.height*.82/originalPhoto.height);
-
- const w=originalPhoto.width*scale*zoom;
- const h=originalPhoto.height*scale*zoom;
-
- return{
-  x:(c.width-w)/2+(+$("photoX").value),
-  y:(c.height-h)/2+(+$("photoY").value),
-  w,h
- };
-}
-
-["photoFit","photoZoom","photoX","photoY"].forEach(id=>{
- $(id).addEventListener("input",drawPreview);
-});
-
-/* AI BACKGROUND REMOVAL */
-async function removePhotoBackground(){
- if(!originalPhoto){
-  alert("Pehle photo upload karo.");
-  return;
- }
-
- $("aiStatus").textContent="AI model loading... Please wait.";
-
+$("photoInput").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
  try{
-  const module=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
+  original=await loadImage(URL.createObjectURL(f));
+  subject=original;x=480;y=300;angle=0;flipped=false;draw();
+  status("Photo uploaded.");
+ }catch(e){status("Photo open nahi hua.");}
+};
+$("customBg").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{custom=await loadImage(URL.createObjectURL(f));bg=null;draw();status("Custom background selected.");}
+ catch(e){status("Background open nahi hua.");}
+};
 
-  const canvas=document.createElement("canvas");
-  canvas.width=originalPhoto.naturalWidth;
-  canvas.height=originalPhoto.naturalHeight;
-  canvas.getContext("2d").drawImage(originalPhoto,0,0);
-
-  const blob=await new Promise((resolve,reject)=>{
-   canvas.toBlob(b=>b?resolve(b):reject(new Error("Conversion failed")),"image/png");
-  });
-
-  $("aiStatus").textContent="AI background removing...";
-
-  const result=await module.removeBackground(blob,{
-   output:{format:"image/png"}
-  });
-
+$("removeBtn").onclick=async()=>{
+ if(!original){status("Pehle photo upload karein.");return;}
+ $("removeBtn").disabled=true;status("AI model download ho raha hai. Thoda wait karein...");
+ try{
+  const {removeBackground}=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
+  const c=document.createElement("canvas");
+  c.width=original.naturalWidth;c.height=original.naturalHeight;
+  c.getContext("2d").drawImage(original,0,0);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  const result=await removeBackground(blob,{model:"medium",output:{format:"image/png",quality:1}});
   const url=URL.createObjectURL(result);
-  const cutout=new Image();
+  subject=await loadImage(url);draw();URL.revokeObjectURL(url);
+  status("AI background removed successfully.");
+ }catch(e){console.error(e);status("AI removal failed. Internet connection check karein.");}
+ $("removeBtn").disabled=false;
+};
+$("restoreBtn").onclick=()=>{if(original){subject=original;draw();status("Original photo restored.");}};
 
-  cutout.onload=()=>{
-   photo=cutout;
+["zoom","bright","contrast","lyrics","textSize","textPosition"].forEach(id=>$(id).addEventListener("input",draw));
+$("rotateLeft").onclick=()=>{angle-=90;draw();};
+$("rotateRight").onclick=()=>{angle+=90;draw();};
+$("flip").onclick=()=>{flipped=!flipped;draw();};
 
-   editCanvas=document.createElement("canvas");
-   editCanvas.width=1280;
-   editCanvas.height=720;
+let moving=false,last=null;
+canvas.onpointerdown=e=>{
+ if(!subject)return;moving=true;canvas.setPointerCapture(e.pointerId);
+ last={x:e.offsetX*960/canvas.clientWidth,y:e.offsetY*600/canvas.clientHeight};
+};
+canvas.onpointermove=e=>{
+ if(!moving)return;
+ const p={x:e.offsetX*960/canvas.clientWidth,y:e.offsetY*600/canvas.clientHeight};
+ x+=p.x-last.x;y+=p.y-last.y;last=p;draw();
+};
+canvas.onpointerup=()=>moving=false;
+canvas.onpointercancel=()=>moving=false;
 
-   const r=getPhotoRect();
-   editCanvas.getContext("2d").drawImage(cutout,r.x,r.y,r.w,r.h);
-
-   drawPreview();
-   $("aiStatus").textContent="AI removal complete. Brush se correction kar sakte ho.";
-   URL.revokeObjectURL(url);
-  };
-
-  cutout.onerror=()=>{
-   $("aiStatus").textContent="AI image open nahi hui.";
-   URL.revokeObjectURL(url);
-  };
-
-  cutout.src=url;
-
- }catch(e){
-  console.error(e);
-  $("aiStatus").textContent="AI model load nahi hua. Internet ya browser check karo.";
- }
-}
-
-/* RESTORE / ERASER */
-function setBrushMode(mode){
- brushMode=mode;
- $("aiStatus").textContent=mode==="restore"
- ?"Restore Brush selected. Missing part paint karo."
- :"Eraser Brush selected.";
-}
-
-$("brushSize").oninput=e=>{
- $("brushValue").textContent=e.target.value;
+$("download").onclick=()=>{
+ try{
+  const a=document.createElement("a");a.download="sangram-photo.png";
+  a.href=canvas.toDataURL("image/png");a.click();
+ }catch(e){status("Download error. Dusra background try karein.");}
 };
 
-function brushPaint(e){
- if(!editCanvas||!originalPhoto)return;
-
- const rect=$("preview").getBoundingClientRect();
- const x=(e.clientX-rect.left)*($("preview").width/rect.width);
- const y=(e.clientY-rect.top)*($("preview").height/rect.height);
- const size=+$("brushSize").value;
- const g=editCanvas.getContext("2d");
-
- g.save();
- g.beginPath();
- g.arc(x,y,size/2,0,Math.PI*2);
- g.clip();
-
- if(brushMode==="restore"){
-  const r=getPhotoRect();
-  g.globalCompositeOperation="source-over";
-  g.drawImage(originalPhoto,r.x,r.y,r.w,r.h);
- }else{
-  g.globalCompositeOperation="destination-out";
-  g.fillRect(x-size,y-size,size*2,size*2);
- }
-
- g.restore();
- drawPreview();
+function setupAudio(){
+ if(ac)return;
+ ac=new(window.AudioContext||window.webkitAudioContext)();
+ master=ac.createGain();master.gain.value=.8;
+ delay=ac.createDelay(1);delay.delayTime.value=.25;
+ delayGain=ac.createGain();feedback=ac.createGain();
+ feedback.gain.value=.25;delayGain.gain.value=0;
+ delay.connect(delayGain);delayGain.connect(feedback);
+ feedback.connect(delay);delayGain.connect(master);
+ master.connect(ac.destination);
 }
-
-$("preview").addEventListener("pointerdown",e=>{
- if(!editCanvas||!originalPhoto){
-  $("aiStatus").textContent="Pehle AI Remove Background karo.";
-  return;
- }
- isPainting=true;
- $("preview").setPointerCapture(e.pointerId);
- brushPaint(e);
-});
-
-$("preview").addEventListener("pointermove",e=>{
- if(isPainting)brushPaint(e);
-});
-
-$("preview").addEventListener("pointerup",()=>isPainting=false);
-$("preview").addEventListener("pointercancel",()=>isPainting=false);
-$("preview").addEventListener("lostpointercapture",()=>isPainting=false);
-
-/* LYRICS */
-function updateLyrics(){
- lyricText=$("lyrics").value;
- drawPreview();
+function effects(){
+ if(!ac)return;
+ master.gain.value=Number($("volume").value);
+ delayGain.gain.value=Number($("echo").value);
 }
+["volume","echo","reverb"].forEach(id=>$(id).oninput=effects);
 
-/* DRAW PREVIEW */
-function drawPreview(){
- const c=$("preview");
- const g=c.getContext("2d");
-
- g.clearRect(0,0,c.width,c.height);
-
- if(bgImage){
-  const scale=Math.max(c.width/bgImage.width,c.height/bgImage.height);
-  const w=bgImage.width*scale;
-  const h=bgImage.height*scale;
-  g.drawImage(bgImage,(c.width-w)/2,(c.height-h)/2,w,h);
- }else{
-  g.fillStyle="#243d5b";
-  g.fillRect(0,0,c.width,c.height);
- }
-
- if(editCanvas){
-  g.drawImage(editCanvas,0,0,c.width,c.height);
- }else if(photo){
-  const r=getPhotoRect();
-  g.drawImage(photo,r.x,r.y,r.w,r.h);
- }
-
- const txt=lyricText||$("lyrics").value;
-
- if(txt.trim()){
-  g.textAlign="center";
-  g.fillStyle="rgba(0,0,0,.48)";
-  g.fillRect(30,c.height-150,c.width-60,120);
-
-  g.fillStyle=$("lyricColor").value;
-  g.font="bold 40px Arial";
-
-  const words=txt.split(/\s+/);
-  let line="";
-  const lines=[];
-
-  words.forEach(word=>{
-   const test=line?line+" "+word:word;
-   if(g.measureText(test).width>c.width-120){
-    if(line)lines.push(line);
-    line=word;
-   }else{
-    line=test;
-   }
-  });
-
-  if(line)lines.push(line);
-
-  lines.slice(0,2).forEach((l,i)=>{
-   g.fillText(l,c.width/2,c.height-95+i*48);
-  });
- }
+function tone(freq,duration=.5,type="triangle"){
+ setupAudio();if(ac.state==="suspended")ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain();
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(.0001,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+.02);
+ g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+duration);
+ o.connect(g);g.connect(master);g.connect(delay);
+ o.start();o.stop(ac.currentTime+duration+.03);
 }
+$("playNote").onclick=()=>tone(Number($("note").value),Math.min(4,Math.max(.1,Number($("duration").value)||.5)));
+document.querySelectorAll(".piano").forEach(b=>b.onclick=()=>tone(Number(b.dataset.f),.45));
 
-/* VIDEO RECORDING */
-function animateVideo(){
- drawPreview();
- animationFrame=requestAnimationFrame(animateVideo);
+$("bpm").oninput=()=>{$("bpmValue").textContent=$("bpm").value;};
+function kick(t){
+ const o=ac.createOscillator(),g=ac.createGain();
+ o.type="sine";o.frequency.setValueAtTime(130,t);
+ o.frequency.exponentialRampToValueAtTime(42,t+.14);
+ g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+.2);
 }
+function snare(t){
+ const o=ac.createOscillator(),g=ac.createGain();
+ o.type="triangle";o.frequency.value=180;
+ g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+.13);
+}
+function hat(t){
+ const buffer=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();
+ src.buffer=buffer;filter.type="highpass";filter.frequency.value=7000;
+ g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);
+ src.connect(filter);filter.connect(g);g.connect(master);src.start(t);
+}
+let step=0;
+$("startBeat").onclick=()=>{
+ setupAudio();ac.resume();if(beatTimer)return;
+ const tick=()=>{
+  const t=ac.currentTime+.02;
+  if(step%4===0)kick(t);
+  if(step%4===2)snare(t);
+  if(step%2===1)hat(t);
+  step++;
+ };
+ tick();beatTimer=setInterval(tick,60000/Number($("bpm").value)/2);
+ $("startBeat").disabled=true;$("stopBeat").disabled=false;
+};
+$("stopBeat").onclick=()=>{
+ clearInterval(beatTimer);beatTimer=null;
+ $("startBeat").disabled=false;$("stopBeat").disabled=true;
+};
 
-function startVideo(){
- initAudio();
- ctx.resume();
-
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
-  alert("Browser video recording support nahi karta.");
-  return;
- }
-
- if(videoRecorder&&videoRecorder.state==="recording")return;
-
- animateVideo();
-
+$("recordVoice").onclick=async()=>{
  try{
-  videoCanvasStream=$("preview").captureStream(30);
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  chunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+   $("audioPlayback").src=URL.createObjectURL(blob);
+   stream.getTracks().forEach(t=>t.stop());
+   $("voiceStatus").textContent="Recording complete. Play your voice below.";
+  };
+  recorder.start();$("recordVoice").disabled=true;$("stopVoice").disabled=false;
+  $("voiceStatus").textContent="Recording...";
+ }catch(e){$("voiceStatus").textContent="Microphone permission allow karein. HTTPS par chalayein.";}
+};
+$("stopVoice").onclick=()=>{
+ if(recorder&&recorder.state!=="inactive")recorder.stop();
+ $("recordVoice").disabled=false;$("stopVoice").disabled=true;
+};
 
-  const combined=new MediaStream([
-   ...videoCanvasStream.getVideoTracks(),
-   ...mediaDest.stream.getAudioTracks()
-  ]);
-
-  let type="video/webm";
-
-  if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")){
-   type="video/webm;codecs=vp9,opus";
-  }else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")){
-   type="video/webm;codecs=vp8,opus";
-  }
-
+$("startVideo").onclick=()=>{
+ try{
+  const stream=canvas.captureStream(30);
   videoChunks=[];
-
-  videoRecorder=new MediaRecorder(combined,{mimeType:type});
-
-  videoRecorder.ondataavailable=e=>{
-   if(e.data.size)videoChunks.push(e.data);
-  };
-
-  videoRecorder.onerror=e=>{
-   console.error(e);
-   setStatus("Video recording error.");
-  };
-
+  const type=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
+  videoRecorder=new MediaRecorder(stream,{mimeType:type});
+  videoRecorder.ondataavailable=e=>{if(e.data.size)videoChunks.push(e.data);};
   videoRecorder.onstop=()=>{
-   if(videoChunks.length){
-    downloadBlob(
-     new Blob(videoChunks,{type:videoRecorder.mimeType}),
-     "sangram-music-video.webm"
-    );
-    setStatus("Video downloaded!");
-   }
-
-   if(animationFrame)cancelAnimationFrame(animationFrame);
-
-   if(videoCanvasStream){
-    videoCanvasStream.getTracks().forEach(t=>t.stop());
-    videoCanvasStream=null;
-   }
+   const blob=new Blob(videoChunks,{type:"video/webm"});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement("a");a.href=url;a.download="sangram-ai-video.webm";a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   stream.getTracks().forEach(t=>t.stop());status("Video downloaded.");
   };
-
-  videoRecorder.start(1000);
-  setStatus("Video recording started.");
-
- }catch(e){
-  console.error(e);
-  if(animationFrame)cancelAnimationFrame(animationFrame);
-  alert("Video recording start nahi hua. Browser check karo.");
- }
-}
-
-function stopVideo(){
- if(videoRecorder&&videoRecorder.state==="recording"){
-  videoRecorder.stop();
- }else{
-  setStatus("Pehle video recording start karo.");
- }
-}
-
-function downloadBlob(blob,name){
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download=name;
- document.body.appendChild(a);
- a.click();
- a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),5000);
-}
-
-/* INITIAL LOAD */
-drawPreview();
-loadSelectedBackground();
-
+  videoRecorder.start();$("startVideo").disabled=true;$("stopVideo").disabled=false;
+  status("Video recording started.");
+ }catch(e){status("Video recording browser mein supported nahi hai.");}
+};
+$("stopVideo").onclick=()=>{
+ if(videoRecorder&&videoRecorder.state!=="inactive")videoRecorder.stop();
+ $("startVideo").disabled=false;$("stopVideo").disabled=true;
+};
+draw();
 </script>
 </body>
 </html>
