@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sangram AI Song & Video Studio Pro</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0c1224;color:white;font-family:Arial,sans-serif}
@@ -46,6 +47,7 @@ nav button{padding:10px;font-size:12px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -62,8 +64,10 @@ nav button{padding:10px;font-size:12px}
 <main>
 
 <section id="photo" class="panel active">
+
 <div class="card">
 <h2>📸 Photo Studio</h2>
+
 <label>Upload Your Photo</label>
 <input type="file" id="photoFile" accept="image/*">
 
@@ -86,12 +90,14 @@ nav button{padding:10px;font-size:12px}
 <div class="card">
 <h2>🌄 Choose Background</h2>
 <div class="gallery" id="backgroundGallery"></div>
+
 <label>Upload Your Own Background</label>
 <input type="file" id="customBg" accept="image/*">
 </div>
 
 <div class="card">
 <h2>🛠 Photo Adjustments</h2>
+
 <label>Zoom</label>
 <input type="range" id="zoom" min="30" max="200" value="100">
 
@@ -109,11 +115,14 @@ nav button{padding:10px;font-size:12px}
 <button onclick="clearText()">Clear Text</button>
 </div>
 </div>
+
 </section>
 
 <section id="video" class="panel">
+
 <div class="card">
 <h2>🎬 Video Editor</h2>
+
 <label>Upload Video</label>
 <input type="file" id="videoFile" accept="video/*">
 
@@ -124,6 +133,7 @@ nav button{padding:10px;font-size:12px}
 <label>Start Time (seconds)</label>
 <input type="number" id="trimStart" min="0" value="0">
 </div>
+
 <div>
 <label>End Time (seconds)</label>
 <input type="number" id="trimEnd" min="0" value="0">
@@ -155,13 +165,17 @@ nav button{padding:10px;font-size:12px}
 <p id="videoStatus" class="status"></p>
 <p class="small">Export format WebM hai, MP4 nahi.</p>
 </div>
+
 </section>
 
 <section id="music" class="panel">
+
 <div class="card">
 <h2>🎵 Song & Music Studio</h2>
+
 <label>Upload Audio / Song</label>
 <input type="file" id="audioFile" accept="audio/*">
+
 <audio id="audioPlayer" controls></audio>
 
 <div class="tools">
@@ -172,14 +186,17 @@ nav button{padding:10px;font-size:12px}
 
 <div class="card">
 <h2>🎙 Voice Recorder</h2>
+
 <button onclick="startRecording()">🔴 Start Recording</button>
 <button onclick="stopRecording()">⏹ Stop Recording</button>
+
 <p id="recordStatus" class="status"></p>
 <audio id="recordedAudio" controls></audio>
 </div>
 
 <div class="card">
 <h2>🎹 Virtual Piano</h2>
+
 <div class="tools">
 <button onclick="playNote(261.63)">C</button>
 <button onclick="playNote(293.66)">D</button>
@@ -192,12 +209,14 @@ nav button{padding:10px;font-size:12px}
 </div>
 
 <h3>🥁 Drum Sounds</h3>
+
 <div class="tools">
 <button onclick="playDrum(100)">Kick</button>
 <button onclick="playDrum(450)">Snare</button>
 <button onclick="playDrum(800)">Hi-Hat</button>
 </div>
 </div>
+
 </section>
 
 </main>
@@ -208,6 +227,9 @@ nav button{padding:10px;font-size:12px}
 </footer>
 
 <script>
+
+/* TAB SYSTEM */
+
 function showTab(id,btn){
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
@@ -230,11 +252,6 @@ let undoStack=[];
 /* BUTTERFLY SYSTEM */
 
 const BUTTERFLY_COUNT=150;
-const realButterflyURL='https://pngimg.com/uploads/butterfly/butterfly_PNG1008.png';
-
-const realButterflyImage=new Image();
-realButterflyImage.crossOrigin='anonymous';
-
 let realButterflies=[];
 let showButterflies=false;
 let butterflyAnimation=null;
@@ -246,59 +263,120 @@ for(let i=0;i<BUTTERFLY_COUNT;i++){
 realButterflies.push({
 x:Math.random()*canvas.width,
 y:Math.random()*canvas.height,
-size:18+Math.random()*32,
-speed:0.4+Math.random()*1.2,
+size:13+Math.random()*19,
+speed:0.35+Math.random()*1.1,
 direction:Math.random()*Math.PI*2,
 phase:Math.random()*Math.PI*2,
-flapSpeed:0.08+Math.random()*0.15,
-opacity:0.75+Math.random()*0.25
+flapSpeed:0.08+Math.random()*0.12,
+color:[
+'#ff4d8d','#ffb300','#7c4dff',
+'#00c9a7','#32aaff','#ff7043',
+'#f443a5','#b4e600'
+][Math.floor(Math.random()*8)]
 });
 }
 }
 
-function drawRealButterflies(){
-if(!realButterflyImage.complete||!realButterflyImage.naturalWidth)return;
+function drawOneButterfly(b){
 
-realButterflies.forEach(b=>{
 b.phase+=b.flapSpeed;
-b.direction+=(Math.random()-0.5)*0.025;
+b.direction+=(Math.random()-0.5)*0.018;
 
 b.x+=Math.cos(b.direction)*b.speed;
 b.y+=Math.sin(b.direction)*b.speed;
 
-if(b.x>canvas.width+50)b.x=-50;
-if(b.x< -50)b.x=canvas.width+50;
-if(b.y>canvas.height+50)b.y=-50;
-if(b.y< -50)b.y=canvas.height+50;
+if(b.x>canvas.width+30)b.x=-30;
+if(b.x< -30)b.x=canvas.width+30;
+if(b.y>canvas.height+30)b.y=-30;
+if(b.y< -30)b.y=canvas.height+30;
 
-const flap=0.55+Math.abs(Math.sin(b.phase))*0.45;
+const flap=0.25+Math.abs(Math.sin(b.phase))*0.75;
+const s=b.size;
 
 ctx.save();
-ctx.globalAlpha=b.opacity;
 ctx.translate(b.x,b.y);
 ctx.rotate(b.direction);
 ctx.scale(flap,1);
 
-ctx.drawImage(
-realButterflyImage,
--b.size/2,
--b.size/2,
-b.size,
-b.size
-);
+function wing(side,upper){
+
+ctx.save();
+ctx.scale(side,1);
+
+const gradient=ctx.createLinearGradient(0,-s,s,s);
+gradient.addColorStop(0,'#fff3a0');
+gradient.addColorStop(0.35,b.color);
+gradient.addColorStop(1,'#44205f');
+
+ctx.fillStyle=gradient;
+ctx.strokeStyle='#352044';
+ctx.lineWidth=0.7;
+
+ctx.beginPath();
+
+if(upper){
+ctx.moveTo(0,0);
+ctx.bezierCurveTo(s*.15,-s*.9,s*1.1,-s*1.2,s*.95,-s*.25);
+ctx.bezierCurveTo(s*.8,s*.05,s*.35,s*.12,0,0);
+}else{
+ctx.moveTo(0,0);
+ctx.bezierCurveTo(s*.5,s*.05,s*.85,s*.8,s*.35,s*.9);
+ctx.bezierCurveTo(s*.05,s*.85,-s*.05,s*.3,0,0);
+}
+
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
+
+ctx.fillStyle='rgba(255,255,255,.7)';
+ctx.beginPath();
+ctx.arc(s*.48,upper?-s*.35:s*.55,s*.07,0,Math.PI*2);
+ctx.fill();
 
 ctx.restore();
-});
+}
+
+wing(-1,true);
+wing(1,true);
+wing(-1,false);
+wing(1,false);
+
+ctx.strokeStyle='#26152c';
+ctx.lineWidth=1.5;
+ctx.beginPath();
+ctx.moveTo(0,-s*.35);
+ctx.lineTo(0,s*.55);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(0,-s*.3);
+ctx.quadraticCurveTo(-s*.25,-s*.75,-s*.35,-s*.8);
+ctx.moveTo(0,-s*.3);
+ctx.quadraticCurveTo(s*.25,-s*.75,s*.35,-s*.8);
+ctx.stroke();
+
+ctx.restore();
+}
+
+function drawRealButterflies(){
+realButterflies.forEach(drawOneButterfly);
 }
 
 function startButterflyAnimation(){
+
 if(butterflyAnimation)return;
 
+if(realButterflies.length===0){
+createRealButterflies();
+}
+
 function animate(){
+
 if(!showButterflies){
 butterflyAnimation=null;
 return;
 }
+
 renderPhoto();
 butterflyAnimation=requestAnimationFrame(animate);
 }
@@ -307,6 +385,7 @@ butterflyAnimation=requestAnimationFrame(animate);
 }
 
 function stopButterflyAnimation(){
+
 showButterflies=false;
 
 if(butterflyAnimation){
@@ -317,22 +396,6 @@ butterflyAnimation=null;
 renderPhoto();
 }
 
-realButterflyImage.onload=()=>{
-createRealButterflies();
-
-document.getElementById('photoStatus').textContent=
-'Butterfly image loaded successfully.';
-
-if(showButterflies)startButterflyAnimation();
-renderPhoto();
-};
-
-realButterflyImage.onerror=()=>{
-document.getElementById('photoStatus').textContent=
-'Butterfly image loading failed. Check internet connection.';
-};
-
-realButterflyImage.src=realButterflyURL;
 createRealButterflies();
 
 /* BACKGROUNDS */
@@ -370,6 +433,7 @@ return id.startsWith('http')?id:
 const gallery=document.getElementById('backgroundGallery');
 
 backgrounds.forEach(([name,id])=>{
+
 const div=document.createElement('div');
 div.className='bgitem';
 
@@ -384,15 +448,18 @@ span.textContent=name;
 div.append(img,span);
 
 div.onclick=()=>{
+
 saveUndo();
 
 if(name==='Butterfly Garden'){
+
 showButterflies=true;
 createRealButterflies();
 startButterflyAnimation();
 
 document.getElementById('photoStatus').textContent=
-'Butterfly Garden selected. Loading butterflies...';
+'Butterfly Garden selected. 150 butterflies are flying!';
+
 }else{
 stopButterflyAnimation();
 }
@@ -406,6 +473,7 @@ gallery.appendChild(div);
 /* PHOTO FUNCTIONS */
 
 function saveUndo(){
+
 undoStack.push({
 photoImg,bgImg,photoRotation,photoFlip,photoZoom,
 photoX,photoY,photoCaption,photoBrightness,photoContrast,
@@ -416,6 +484,7 @@ if(undoStack.length>15)undoStack.shift();
 }
 
 function drawCover(img){
+
 if(!img)return;
 
 const scale=Math.max(canvas.width/img.width,canvas.height/img.height);
@@ -426,6 +495,7 @@ ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
 }
 
 function renderPhoto(){
+
 ctx.clearRect(0,0,canvas.width,canvas.height);
 ctx.fillStyle='#17243f';
 ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -433,6 +503,7 @@ ctx.fillRect(0,0,canvas.width,canvas.height);
 if(bgImg)drawCover(bgImg);
 
 if(photoImg){
+
 ctx.save();
 ctx.filter=`brightness(${photoBrightness}%) contrast(${photoContrast}%)`;
 ctx.translate(canvas.width/2+photoX,canvas.height/2+photoY);
@@ -456,6 +527,7 @@ ctx.restore();
 }
 
 if(photoCaption){
+
 ctx.save();
 ctx.font='bold 38px Arial';
 ctx.textAlign='center';
@@ -472,6 +544,7 @@ drawRealButterflies();
 }
 
 document.getElementById('photoFile').onchange=e=>{
+
 const file=e.target.files[0];
 if(!file)return;
 
@@ -494,6 +567,7 @@ img.src=URL.createObjectURL(file);
 };
 
 function loadBackground(url){
+
 const img=new Image();
 img.crossOrigin='anonymous';
 
@@ -516,6 +590,7 @@ img.src=url;
 }
 
 document.getElementById('customBg').onchange=e=>{
+
 const file=e.target.files[0];
 if(!file)return;
 
@@ -572,6 +647,7 @@ renderPhoto();
 }
 
 function undoPhoto(){
+
 const old=undoStack.pop();
 if(!old)return;
 
@@ -603,6 +679,7 @@ renderPhoto();
 /* PHOTO DRAG */
 
 canvas.addEventListener('pointerdown',e=>{
+
 if(!photoImg)return;
 
 dragging=true;
@@ -613,6 +690,7 @@ lastY=e.offsetY*canvas.height/canvas.clientHeight;
 });
 
 canvas.addEventListener('pointermove',e=>{
+
 if(!dragging)return;
 
 const x=e.offsetX*canvas.width/canvas.clientWidth;
@@ -623,6 +701,7 @@ photoY+=y-lastY;
 
 lastX=x;
 lastY=y;
+
 renderPhoto();
 });
 
@@ -632,6 +711,7 @@ canvas.addEventListener('pointercancel',()=>dragging=false);
 /* AI BACKGROUND REMOVAL */
 
 async function removeBackground(){
+
 if(!photoImg){
 alert('Please upload a photo first.');
 return;
@@ -641,6 +721,7 @@ const status=document.getElementById('photoStatus');
 status.textContent='AI background removal is loading...';
 
 try{
+
 const module=await import(
 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm'
 );
@@ -662,7 +743,9 @@ status.textContent='AI background removed.';
 img.src=url;
 
 }catch(err){
+
 console.error(err);
+
 status.textContent=
 'AI removal failed. Check internet, memory and browser support.';
 }
@@ -671,13 +754,17 @@ status.textContent=
 /* DOWNLOAD PHOTO */
 
 function downloadPhoto(){
+
 try{
+
 const a=document.createElement('a');
 a.download='Sangram-AI-Photo.png';
 a.href=canvas.toDataURL('image/png');
 a.click();
+
 }catch(e){
-alert('Download failed. An external image may be blocking canvas export. Try your own uploaded background.');
+
+alert('Download failed. An external background image may be blocking canvas export. Try your own uploaded background.');
 }
 }
 
@@ -686,6 +773,7 @@ alert('Download failed. An external image may be blocking canvas export. Try you
 const video=document.getElementById('videoPlayer');
 
 document.getElementById('videoFile').onchange=e=>{
+
 const file=e.target.files[0];
 if(!file)return;
 
@@ -698,12 +786,15 @@ document.getElementById('videoStatus').textContent='Video loaded.';
 };
 
 function applyVideoSettings(){
+
 video.playbackRate=Number(document.getElementById('videoSpeed').value);
 video.style.filter=document.getElementById('videoFilter').value;
+
 document.getElementById('videoStatus').textContent='Preview settings applied.';
 }
 
 async function exportVideo(){
+
 if(!video.src){
 alert('Upload a video first.');
 return;
@@ -726,6 +817,7 @@ const status=document.getElementById('videoStatus');
 status.textContent='Preparing video export...';
 
 try{
+
 const stream=video.captureStream();
 
 const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?
@@ -739,6 +831,7 @@ if(e.data.size)chunks.push(e.data);
 };
 
 recorder.onstop=()=>{
+
 const blob=new Blob(chunks,{type:'video/webm'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
@@ -761,14 +854,19 @@ video.play().catch(()=>{});
 };
 
 video.ontimeupdate=()=>{
+
 if(video.currentTime>=end){
+
 video.pause();
+
 if(recorder.state!=='inactive')recorder.stop();
+
 video.ontimeupdate=null;
 }
 };
 
 }catch(err){
+
 console.error(err);
 status.textContent='Export failed. Try another browser.';
 }
@@ -779,6 +877,7 @@ status.textContent='Export failed. Try another browser.';
 const audio=document.getElementById('audioPlayer');
 
 document.getElementById('audioFile').onchange=e=>{
+
 const file=e.target.files[0];
 if(file)audio.src=URL.createObjectURL(file);
 };
@@ -791,7 +890,9 @@ function pauseAudio(){audio.pause();}
 let recorder=null,recordChunks=[];
 
 async function startRecording(){
+
 try{
+
 const stream=await navigator.mediaDevices.getUserMedia({audio:true});
 
 recorder=new MediaRecorder(stream);
@@ -802,6 +903,7 @@ if(e.data.size)recordChunks.push(e.data);
 };
 
 recorder.onstop=()=>{
+
 const blob=new Blob(recordChunks,{
 type:recorder.mimeType||'audio/webm'
 });
@@ -817,14 +919,17 @@ recorder.start();
 document.getElementById('recordStatus').textContent='Recording...';
 
 }catch(e){
+
 document.getElementById('recordStatus').textContent=
 'Microphone permission denied. Use HTTPS and allow microphone.';
 }
 }
 
 function stopRecording(){
+
 if(recorder&&recorder.state!=='inactive'){
 recorder.stop();
+
 document.getElementById('recordStatus').textContent='Recording saved.';
 }
 }
@@ -834,6 +939,7 @@ document.getElementById('recordStatus').textContent='Recording saved.';
 let audioContext=null;
 
 function getAudioContext(){
+
 if(!audioContext){
 audioContext=new(window.AudioContext||window.webkitAudioContext)();
 }
@@ -844,6 +950,7 @@ return audioContext;
 }
 
 function playNote(freq){
+
 const ac=getAudioContext();
 const osc=ac.createOscillator();
 const gain=ac.createGain();
@@ -862,6 +969,7 @@ osc.stop(ac.currentTime+.7);
 }
 
 function playDrum(freq){
+
 const ac=getAudioContext();
 const osc=ac.createOscillator();
 const gain=ac.createGain();
@@ -880,7 +988,10 @@ osc.start();
 osc.stop(ac.currentTime+.2);
 }
 
+/* START */
+
 renderPhoto();
+
 </script>
 </body>
 </html>
