@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sangram AI Song & Video Studio Pro</title>
 <style>
-:root{--bg:#081225;--panel:#111f39;--panel2:#172947;--line:#294363;--accent:#42d7c5;--txt:#f4f7ff;--muted:#a9bad3}
+:root{--bg:#081225;--panel:#111f39;--line:#294363;--accent:#42d7c5;--txt:#f4f7ff;--muted:#a9bad3}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(135deg,#071020,#101d38);color:var(--txt);font:15px Arial,sans-serif}
 header{padding:22px 16px;text-align:center;background:#101d35;border-bottom:1px solid var(--line)}
 header h1{margin:0 0 7px;font-size:clamp(22px,4vw,34px)}
 header p{margin:0;color:var(--muted)}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px;position:sticky;top:0;background:#0b172c;z-index:5}
-button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#06201e;font-weight:700;cursor:pointer}
+button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#06201e;font-weight:700;cursor:pointer}
 button.secondary{background:#263b5d;color:#fff}
 button.danger{background:#b93853;color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -23,7 +23,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px}
 .panel h2,.panel h3{margin:0 0 13px}
 .preview{background:#050b16;border:1px dashed #476080;border-radius:12px;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.preview canvas{max-width:100%;max-height:70vh;display:block}
+.preview canvas{width:100%;height:auto;max-height:70vh;display:block;touch-action:none}
 .preview video{max-width:100%;max-height:65vh}
 .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .controls label{color:var(--muted);font-size:13px}
@@ -78,7 +78,7 @@ nav{position:static}
 <button onclick="removePhotoBg()">AI Remove Background</button>
 <button class="secondary" onclick="downloadPhoto()">Download PNG</button>
 </div>
-<div id="photoStatus" class="status">Upload a photo to begin.</div>
+<div id="photoStatus" class="status">Upload a photo to begin. Photo ko drag karke move karein.</div>
 </div>
 
 <div class="panel">
@@ -96,6 +96,7 @@ nav{position:static}
 <button class="secondary" onclick="flipPhoto()">Flip</button>
 <button class="secondary" onclick="resetPhoto()">Reset</button>
 </div>
+<p class="small">Photo ko mouse ya finger se pakadkar drag karein.</p>
 </div>
 </div>
 
@@ -162,7 +163,7 @@ nav{position:static}
 <button class="secondary" onclick="setTrimEnd()">Set end to current time</button>
 <button onclick="exportVideo()">Export WebM</button>
 </div>
-<p class="small">Export records the currently loaded video with its playback speed and visual filter. Browser support varies; output is WebM, not MP4.</p>
+<p class="small">Export format WebM hai, MP4 nahi. Browser support zaroori hai.</p>
 </div>
 </div>
 
@@ -173,7 +174,7 @@ nav{position:static}
 </div>
 <div class="panel">
 <h3>Quick Tips</h3>
-<p class="small">Select a clip from the playlist to preview it. Trim controls are for the selected video. Use the browser's download prompt after export.</p>
+<p class="small">Playlist se video select karke preview karein. Trim controls selected video ke liye hain.</p>
 </div>
 </aside>
 </div>
@@ -213,7 +214,7 @@ nav{position:static}
 <aside>
 <div class="panel">
 <h3>Music Note</h3>
-<p class="small">Piano and drum sounds are generated in your browser. They are not automatically mixed into the video export.</p>
+<p class="small">Piano aur drum sounds browser mein generate hote hain. Ye video export mein automatically mix nahi hote.</p>
 </div>
 </aside>
 </div>
@@ -262,6 +263,11 @@ b.className=['photo','video','music'][i]===id?'':'secondary';
 const pc=document.getElementById('photoCanvas');
 const ctx=pc.getContext('2d');
 let photo=null,bg=null,removed=null,rotation=0,flip=false;
+let photoX=0,photoY=0;
+let draggingPhoto=false;
+let dragStartX=0,dragStartY=0;
+
+pc.style.cursor='grab';
 
 function loadImage(file,cb){
 const im=new Image();
@@ -271,25 +277,26 @@ im.src=URL.createObjectURL(file);
 
 function drawPhoto(){
 ctx.clearRect(0,0,pc.width,pc.height);
-if(bg){cover(ctx,bg,0,0,pc.width,pc.height)}
-else{
+if(bg){
+cover(ctx,bg,0,0,pc.width,pc.height);
+}else{
 ctx.fillStyle='#182a45';
 ctx.fillRect(0,0,pc.width,pc.height);
 }
+
 if(photo){
 ctx.save();
-ctx.translate(pc.width/2,pc.height/2);
+ctx.translate(pc.width/2+photoX,pc.height/2+photoY);
 ctx.rotate(rotation*Math.PI/180);
-ctx.scale(
-(flip?-1:1)*(+document.getElementById('pZoom').value/100),
-+document.getElementById('pZoom').value/100
-);
+const zoom=+document.getElementById('pZoom').value/100;
+ctx.scale((flip?-1:1)*zoom,zoom);
 ctx.filter=`brightness(${document.getElementById('pBright').value}%) contrast(${document.getElementById('pContrast').value}%)`;
 const im=removed||photo;
 const scale=Math.min(600/im.width,620/im.height);
 ctx.drawImage(im,-im.width*scale/2,-im.height*scale/2,im.width*scale,im.height*scale);
 ctx.restore();
 }
+
 const t=document.getElementById('photoText').value;
 if(t){
 ctx.save();
@@ -310,13 +317,54 @@ const sw=w/s,sh=h/s;
 c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);
 }
 
+// Photo dragging: mouse and touch
+function canvasPosition(e){
+const r=pc.getBoundingClientRect();
+return {
+x:(e.clientX-r.left)*(pc.width/r.width),
+y:(e.clientY-r.top)*(pc.height/r.height)
+};
+}
+
+pc.addEventListener('pointerdown',e=>{
+if(!photo)return;
+e.preventDefault();
+const p=canvasPosition(e);
+draggingPhoto=true;
+pc.setPointerCapture(e.pointerId);
+dragStartX=p.x-photoX;
+dragStartY=p.y-photoY;
+pc.style.cursor='grabbing';
+});
+
+pc.addEventListener('pointermove',e=>{
+if(!draggingPhoto)return;
+e.preventDefault();
+const p=canvasPosition(e);
+photoX=p.x-dragStartX;
+photoY=p.y-dragStartY;
+drawPhoto();
+});
+
+function stopPhotoDrag(){
+draggingPhoto=false;
+pc.style.cursor='grab';
+}
+pc.addEventListener('pointerup',stopPhotoDrag);
+pc.addEventListener('pointercancel',stopPhotoDrag);
+pc.addEventListener('lostpointercapture',stopPhotoDrag);
+
 document.getElementById('photoFile').onchange=e=>{
 if(e.target.files[0]){
 loadImage(e.target.files[0],im=>{
 photo=im;
 removed=null;
+photoX=0;
+photoY=0;
+rotation=0;
+flip=false;
 drawPhoto();
-document.getElementById('photoStatus').textContent='Photo loaded.';
+document.getElementById('photoStatus').textContent='Photo loaded. Drag it to move.';
 });
 }
 };
@@ -357,7 +405,7 @@ alert('Pehle photo upload karein.');
 return;
 }
 const s=document.getElementById('photoStatus');
-s.textContent='AI background removal loading… first use needs internet.';
+s.textContent='AI background removal loading...';
 try{
 const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
 const blob=await(await fetch(photo.src)).blob();
@@ -368,16 +416,20 @@ drawPhoto();
 s.textContent='Background removed. Select a new background.';
 });
 }catch(e){
-s.textContent='AI removal failed in this browser. Check internet or try another image.';
+s.textContent='AI removal failed. Check internet or try another image.';
 }
 }
 
 function downloadPhoto(){
 drawPhoto();
+try{
 const a=document.createElement('a');
 a.download='sangram-photo-studio.png';
 a.href=pc.toDataURL('image/png');
 a.click();
+}catch(e){
+alert('Download failed. Some external images may block export. Try another background.');
+}
 }
 
 function rotatePhoto(){
@@ -393,6 +445,8 @@ drawPhoto();
 function resetPhoto(){
 rotation=0;
 flip=false;
+photoX=0;
+photoY=0;
 removed=null;
 ['pZoom','pBright','pContrast'].forEach((id,i)=>{
 document.getElementById(id).value=[100,100,100][i];
@@ -421,8 +475,13 @@ return;
 videos.forEach((v,i)=>{
 const d=document.createElement('div');
 d.className='clip';
-d.innerHTML=`<span>${i+1}. ${v.file.name}</span><button class="secondary">Open</button>`;
-d.querySelector('button').onclick=()=>selectVideo(i);
+const name=document.createElement('span');
+name.textContent=(i+1)+'. '+v.file.name;
+const btn=document.createElement('button');
+btn.className='secondary';
+btn.textContent='Open';
+btn.onclick=()=>selectVideo(i);
+d.append(name,btn);
 box.appendChild(d);
 });
 }
@@ -442,9 +501,11 @@ function pauseVideo(){vp.pause()}
 
 function clearVideos(){
 vp.pause();
+videos.forEach(v=>URL.revokeObjectURL(v.url));
 videos=[];
 currentVideo=-1;
 vp.removeAttribute('src');
+vp.load();
 renderVideoList();
 document.getElementById('videoStatus').textContent='Playlist cleared.';
 }
@@ -472,14 +533,19 @@ if(!vp.captureStream||!window.MediaRecorder){
 alert('Video export is not supported by this browser.');
 return;
 }
-applyVideoSettings();
 const end=Math.min(+document.getElementById('trimEnd').value||vp.duration,vp.duration);
 const start=Math.max(0,+document.getElementById('trimStart').value||0);
 if(end<=start){
 alert('Trim end must be after trim start.');
 return;
 }
+vp.playbackRate=+document.getElementById('vSpeed').value;
+vp.style.filter=document.getElementById('vFilter').value;
 vp.currentTime=start;
+await new Promise(resolve=>{
+if(Math.abs(vp.currentTime-start)<0.05)resolve();
+else vp.onseeked=resolve;
+});
 const stream=vp.captureStream();
 let chunks=[];
 let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
@@ -533,7 +599,7 @@ document.getElementById('recordedAudio').src=URL.createObjectURL(blob);
 stream.getTracks().forEach(t=>t.stop());
 };
 mediaRecorder.start();
-document.getElementById('recordStatus').textContent='Recording…';
+document.getElementById('recordStatus').textContent='Recording...';
 }catch(e){
 document.getElementById('recordStatus').textContent='Microphone permission unavailable.';
 }
