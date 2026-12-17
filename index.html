@@ -211,24 +211,47 @@ let photoCaption='',photoX=0,photoY=0;
 let dragging=false,lastX=0,lastY=0;
 let undoStack=[];
 
+/* REAL BUTTERFLY SYSTEM */
+const BUTTERFLY_COUNT=150;
+
+const realButterflyURL=
+'https://pngimg.com/uploads/butterfly/butterfly_PNG1008.png';
+
+const realButterflyImage=new Image();
+realButterflyImage.crossOrigin='anonymous';
+realButterflyImage.src=realButterflyURL;
+
+let realButterflies=[];
 let showButterflies=false;
-let butterflyPositions=Array.from({length:180},()=>({
+let butterflyAnimation=null;
+
+function createRealButterflies(){
+realButterflies=[];
+
+for(let i=0;i<BUTTERFLY_COUNT;i++){
+realButterflies.push({
 x:Math.random()*900,
 y:Math.random()*650,
-size:12+Math.random()*20,
-speed:0.3+Math.random()*1.2,
-angle:Math.random()*6.28,
-color:['#ff4d9d','#ffe45c','#45d9ff','#a76bff','#ff8533'][Math.floor(Math.random()*5)]
-}));
+size:15+Math.random()*30,
+speed:0.35+Math.random()*1.1,
+direction:Math.random()*Math.PI*2,
+phase:Math.random()*Math.PI*2,
+flapSpeed:0.08+Math.random()*0.12,
+turnSpeed:0.01+Math.random()*0.025,
+opacity:0.65+Math.random()*0.35,
+flip:Math.random()>.5
+});
+}
+}
 
-let butterflyAnimation=null;
+createRealButterflies();
 
 const backgrounds=[
 ['Sea Beach','photo-1500375592092-40eb2168fd21'],
 ['Mountain','photo-1464822759023-fed622ff2c3b'],
 ['Flower Garden','photo-1490750967868-88aa4486c946'],
 ['Rose Garden','photo-1778305071523-1090e19e621a'],
-['Butterfly Garden','https://images.unsplash.com/photo-1497206365907-f5e630693df0?auto=format&fit=crop&w=1920&q=85'],
+['Butterfly Garden','photo-1490750967868-88aa4486c946'],
 ['Sunset','photo-1500534623283-312aade485b7'],
 ['Green Forest','photo-1448375240586-882707db888b'],
 ['Wedding Mandap','photo-1519167758481-83f550bb49b3'],
@@ -258,72 +281,111 @@ const gallery=document.getElementById('backgroundGallery');
 backgrounds.forEach(([name,id])=>{
 const div=document.createElement('div');
 div.className='bgitem';
+
 const img=document.createElement('img');
 img.loading='lazy';
 img.src=imageURL(id,500);
 img.alt=name;
+
 const span=document.createElement('span');
 span.textContent=name;
+
 div.append(img,span);
+
 div.onclick=()=>{
-showButterflies=name==='Butterfly Garden';
-if(showButterflies){
-butterflyPositions.forEach(b=>{
-b.x=Math.random()*900;
-b.y=Math.random()*650;
-});
+saveUndo();
+
+if(name==='Butterfly Garden'){
+showButterflies=true;
+createRealButterflies();
 startButterflyAnimation();
+document.getElementById('photoStatus').textContent=
+'Loading flower garden and realistic butterflies...';
 }else{
 stopButterflyAnimation();
 }
+
 loadBackground(imageURL(id,1920));
 };
+
 gallery.appendChild(div);
 });
 
 function startButterflyAnimation(){
 if(butterflyAnimation)return;
+
 function animate(){
 if(!showButterflies){
 butterflyAnimation=null;
 return;
 }
+
 renderPhoto();
 butterflyAnimation=requestAnimationFrame(animate);
 }
+
 butterflyAnimation=requestAnimationFrame(animate);
 }
 
 function stopButterflyAnimation(){
 showButterflies=false;
+
 if(butterflyAnimation){
 cancelAnimationFrame(butterflyAnimation);
 butterflyAnimation=null;
 }
+
 renderPhoto();
 }
 
-function drawButterflies(){
-butterflyPositions.forEach(b=>{
-b.x+=Math.cos(b.angle)*b.speed;
-b.y+=Math.sin(b.angle)*b.speed;
-b.angle+=(Math.random()-.5)*.12;
+function drawRealButterflies(){
+if(!realButterflyImage.complete||
+!realButterflyImage.naturalWidth)return;
 
-if(b.x>920)b.x=-20;
-if(b.x< -20)b.x=920;
-if(b.y>670)b.y=-20;
-if(b.y< -20)b.y=670;
+realButterflies.forEach(b=>{
+b.phase+=b.flapSpeed;
+b.direction+=(Math.random()-.5)*b.turnSpeed;
+
+b.x+=Math.cos(b.direction)*b.speed;
+b.y+=Math.sin(b.direction)*b.speed;
+
+if(b.x>940)b.x=-30;
+if(b.x< -40)b.x=930;
+if(b.y>680)b.y=-30;
+if(b.y< -40)b.y=670;
+
+const wingMovement=0.65+Math.abs(Math.sin(b.phase))*0.35;
 
 ctx.save();
+ctx.globalAlpha=b.opacity;
 ctx.translate(b.x,b.y);
-ctx.rotate(Math.sin(b.angle)*.4);
-ctx.font=`${b.size}px Arial`;
-ctx.textAlign='center';
-ctx.textBaseline='middle';
-ctx.fillText('🦋',0,0);
+ctx.rotate(b.direction);
+ctx.scale((b.flip?-1:1)*wingMovement,1);
+
+ctx.drawImage(
+realButterflyImage,
+-b.size/2,
+-b.size/2,
+b.size,
+b.size
+);
+
 ctx.restore();
 });
 }
+
+realButterflyImage.onload=()=>{
+if(showButterflies){
+document.getElementById('photoStatus').textContent=
+'Real butterfly image loaded. 150 butterflies active.';
+}
+renderPhoto();
+};
+
+realButterflyImage.onerror=()=>{
+document.getElementById('photoStatus').textContent=
+'Butterfly PNG could not load. Check internet or image source.';
+};
 
 function saveUndo(){
 undoStack.push({
@@ -331,6 +393,7 @@ photoImg,bgImg,photoRotation,photoFlip,photoZoom,
 photoX,photoY,photoCaption,photoBrightness,photoContrast,
 showButterflies
 });
+
 if(undoStack.length>15)undoStack.shift();
 }
 
@@ -345,6 +408,7 @@ function renderPhoto(){
 ctx.clearRect(0,0,canvas.width,canvas.height);
 ctx.fillStyle='#17243f';
 ctx.fillRect(0,0,canvas.width,canvas.height);
+
 if(bgImg)drawCover(bgImg);
 
 if(photoImg){
@@ -353,9 +417,20 @@ ctx.filter=`brightness(${photoBrightness}%) contrast(${photoContrast}%)`;
 ctx.translate(canvas.width/2+photoX,canvas.height/2+photoY);
 ctx.rotate(photoRotation*Math.PI/180);
 ctx.scale(photoFlip?-1:1,1);
-const scale=Math.min(canvas.width*.75/photoImg.width,canvas.height*.85/photoImg.height)*photoZoom;
-ctx.drawImage(photoImg,-photoImg.width*scale/2,-photoImg.height*scale/2,
-photoImg.width*scale,photoImg.height*scale);
+
+const scale=Math.min(
+canvas.width*.75/photoImg.width,
+canvas.height*.85/photoImg.height
+)*photoZoom;
+
+ctx.drawImage(
+photoImg,
+-photoImg.width*scale/2,
+-photoImg.height*scale/2,
+photoImg.width*scale,
+photoImg.height*scale
+);
+
 ctx.restore();
 }
 
@@ -370,75 +445,131 @@ ctx.fillText(photoCaption,canvas.width/2,canvas.height-35);
 ctx.restore();
 }
 
-if(showButterflies)drawButterflies();
+if(showButterflies){
+drawRealButterflies();
+}
 }
 
 document.getElementById('photoFile').onchange=e=>{
 const file=e.target.files[0];
 if(!file)return;
+
 const img=new Image();
 img.onload=()=>{
 saveUndo();
 photoImg=img;
-photoX=0;photoY=0;photoRotation=0;photoFlip=false;
+photoX=0;
+photoY=0;
+photoRotation=0;
+photoFlip=false;
 renderPhoto();
 document.getElementById('photoStatus').textContent='Photo loaded successfully.';
 };
+
 img.src=URL.createObjectURL(file);
 };
 
 function loadBackground(url){
 const img=new Image();
 img.crossOrigin='anonymous';
+
 img.onload=()=>{
-saveUndo();
 bgImg=img;
 renderPhoto();
-document.getElementById('photoStatus').textContent='Background changed successfully.';
+document.getElementById('photoStatus').textContent=
+showButterflies?
+'Flower garden selected. Butterflies are flying.':
+'Background changed successfully.';
 };
+
 img.onerror=()=>{
-document.getElementById('photoStatus').textContent='Background load failed. Check internet connection.';
+document.getElementById('photoStatus').textContent=
+'Background load failed. Check internet connection.';
 };
+
 img.src=url;
 }
 
 document.getElementById('customBg').onchange=e=>{
 const file=e.target.files[0];
 if(!file)return;
+
+stopButterflyAnimation();
+
 const img=new Image();
-img.onload=()=>{saveUndo();bgImg=img;renderPhoto();};
+img.onload=()=>{
+saveUndo();
+bgImg=img;
+renderPhoto();
+};
 img.src=URL.createObjectURL(file);
 };
 
 document.getElementById('zoom').oninput=e=>{
-photoZoom=Number(e.target.value)/100;renderPhoto();
-};
-document.getElementById('brightness').oninput=e=>{
-photoBrightness=Number(e.target.value);renderPhoto();
-};
-document.getElementById('contrast').oninput=e=>{
-photoContrast=Number(e.target.value);renderPhoto();
+photoZoom=Number(e.target.value)/100;
+renderPhoto();
 };
 
-function rotatePhoto(){saveUndo();photoRotation=(photoRotation+90)%360;renderPhoto();}
-function flipPhoto(){saveUndo();photoFlip=!photoFlip;renderPhoto();}
-function addText(){saveUndo();photoCaption=document.getElementById('photoText').value;renderPhoto();}
-function clearText(){saveUndo();photoCaption='';renderPhoto();}
+document.getElementById('brightness').oninput=e=>{
+photoBrightness=Number(e.target.value);
+renderPhoto();
+};
+
+document.getElementById('contrast').oninput=e=>{
+photoContrast=Number(e.target.value);
+renderPhoto();
+};
+
+function rotatePhoto(){
+saveUndo();
+photoRotation=(photoRotation+90)%360;
+renderPhoto();
+}
+
+function flipPhoto(){
+saveUndo();
+photoFlip=!photoFlip;
+renderPhoto();
+}
+
+function addText(){
+saveUndo();
+photoCaption=document.getElementById('photoText').value;
+renderPhoto();
+}
+
+function clearText(){
+saveUndo();
+photoCaption='';
+renderPhoto();
+}
 
 function undoPhoto(){
 const old=undoStack.pop();
 if(!old)return;
-photoImg=old.photoImg;bgImg=old.bgImg;
-photoRotation=old.photoRotation;photoFlip=old.photoFlip;
-photoZoom=old.photoZoom;photoX=old.photoX;photoY=old.photoY;
+
+photoImg=old.photoImg;
+bgImg=old.bgImg;
+photoRotation=old.photoRotation;
+photoFlip=old.photoFlip;
+photoZoom=old.photoZoom;
+photoX=old.photoX;
+photoY=old.photoY;
 photoCaption=old.photoCaption;
-photoBrightness=old.photoBrightness;photoContrast=old.photoContrast;
-showButterflies=old.showButterflies;
-if(showButterflies)startButterflyAnimation();
-else stopButterflyAnimation();
+photoBrightness=old.photoBrightness;
+photoContrast=old.photoContrast;
+
+if(old.showButterflies){
+showButterflies=true;
+startButterflyAnimation();
+}else{
+stopButterflyAnimation();
+}
+
 document.getElementById('zoom').value=photoZoom*100;
 document.getElementById('brightness').value=photoBrightness;
 document.getElementById('contrast').value=photoContrast;
+
 renderPhoto();
 }
 
@@ -449,33 +580,58 @@ canvas.setPointerCapture(e.pointerId);
 lastX=e.offsetX*canvas.width/canvas.clientWidth;
 lastY=e.offsetY*canvas.height/canvas.clientHeight;
 });
+
 canvas.addEventListener('pointermove',e=>{
 if(!dragging)return;
+
 const x=e.offsetX*canvas.width/canvas.clientWidth;
 const y=e.offsetY*canvas.height/canvas.clientHeight;
-photoX+=x-lastX;photoY+=y-lastY;
-lastX=x;lastY=y;
+
+photoX+=x-lastX;
+photoY+=y-lastY;
+
+lastX=x;
+lastY=y;
 renderPhoto();
 });
+
 canvas.addEventListener('pointerup',()=>dragging=false);
 canvas.addEventListener('pointercancel',()=>dragging=false);
 
 async function removeBackground(){
-if(!photoImg){alert('Please upload a photo first.');return;}
+if(!photoImg){
+alert('Please upload a photo first.');
+return;
+}
+
 const status=document.getElementById('photoStatus');
 status.textContent='AI background removal is loading...';
+
 try{
-const module=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+const module=await import(
+'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm'
+);
+
 const file=document.getElementById('photoFile').files[0];
 if(!file)throw new Error('Please upload the original photo again.');
+
 const blob=await module.removeBackground(file);
 const url=URL.createObjectURL(blob);
 const img=new Image();
-img.onload=()=>{saveUndo();photoImg=img;renderPhoto();status.textContent='AI background removed.';};
+
+img.onload=()=>{
+saveUndo();
+photoImg=img;
+renderPhoto();
+status.textContent='AI background removed.';
+};
+
 img.src=url;
+
 }catch(err){
 console.error(err);
-status.textContent='AI removal failed. Check internet, memory and browser support.';
+status.textContent=
+'AI removal failed. Check internet, memory and browser support.';
 }
 }
 
@@ -486,16 +642,19 @@ a.download='Sangram-AI-Photo.png';
 a.href=canvas.toDataURL('image/png');
 a.click();
 }catch(e){
-alert('Download failed. Try uploading your own background image.');
+alert('Download failed. An external image may be blocking canvas export. Try your own uploaded background.');
 }
 }
 
 /* VIDEO EDITOR */
 const video=document.getElementById('videoPlayer');
+
 document.getElementById('videoFile').onchange=e=>{
 const file=e.target.files[0];
 if(!file)return;
+
 video.src=URL.createObjectURL(file);
+
 video.onloadedmetadata=()=>{
 document.getElementById('trimEnd').value=video.duration.toFixed(2);
 document.getElementById('videoStatus').textContent='Video loaded.';
@@ -509,37 +668,59 @@ document.getElementById('videoStatus').textContent='Preview settings applied.';
 }
 
 async function exportVideo(){
-if(!video.src){alert('Upload a video first.');return;}
-if(!window.MediaRecorder||!video.captureStream){
-alert('Your browser does not support video recording export.');return;
+if(!video.src){
+alert('Upload a video first.');
+return;
 }
+
+if(!window.MediaRecorder||!video.captureStream){
+alert('Your browser does not support video recording export.');
+return;
+}
+
 const start=Math.max(0,Number(document.getElementById('trimStart').value)||0);
 const end=Number(document.getElementById('trimEnd').value)||video.duration;
-if(end<=start||end>video.duration){alert('Check start and end times.');return;}
+
+if(end<=start||end>video.duration){
+alert('Check start and end times.');
+return;
+}
+
 const status=document.getElementById('videoStatus');
 status.textContent='Preparing video export...';
+
 try{
 const stream=video.captureStream();
 const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?
 'video/webm;codecs=vp9':'video/webm';
+
 const recorder=new MediaRecorder(stream,{mimeType:mime});
 let chunks=[];
-recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+
+recorder.ondataavailable=e=>{
+if(e.data.size)chunks.push(e.data);
+};
+
 recorder.onstop=()=>{
 const blob=new Blob(chunks,{type:'video/webm'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
-a.href=url;a.download='Sangram-Edited-Video.webm';a.click();
+a.href=url;
+a.download='Sangram-Edited-Video.webm';
+a.click();
 status.textContent='Export completed.';
 };
+
 video.pause();
 video.currentTime=start;
 video.playbackRate=Number(document.getElementById('videoSpeed').value);
 video.style.filter=document.getElementById('videoFilter').value;
+
 video.onseeked=()=>{
 recorder.start();
 video.play().catch(()=>{});
 };
+
 video.ontimeupdate=()=>{
 if(video.currentTime>=end){
 video.pause();
@@ -547,6 +728,7 @@ if(recorder.state!=='inactive')recorder.stop();
 video.ontimeupdate=null;
 };
 };
+
 }catch(err){
 console.error(err);
 status.textContent='Export failed. Try another browser.';
@@ -555,31 +737,45 @@ status.textContent='Export failed. Try another browser.';
 
 /* MUSIC STUDIO */
 const audio=document.getElementById('audioPlayer');
+
 document.getElementById('audioFile').onchange=e=>{
 const file=e.target.files[0];
 if(file)audio.src=URL.createObjectURL(file);
 };
+
 function playAudio(){audio.play();}
 function pauseAudio(){audio.pause();}
 
 let recorder=null,recordChunks=[];
+
 async function startRecording(){
 try{
 const stream=await navigator.mediaDevices.getUserMedia({audio:true});
 recorder=new MediaRecorder(stream);
 recordChunks=[];
-recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data);};
+
+recorder.ondataavailable=e=>{
+if(e.data.size)recordChunks.push(e.data);
+};
+
 recorder.onstop=()=>{
-const blob=new Blob(recordChunks,{type:recorder.mimeType||'audio/webm'});
+const blob=new Blob(recordChunks,{
+type:recorder.mimeType||'audio/webm'
+});
+
 document.getElementById('recordedAudio').src=URL.createObjectURL(blob);
 stream.getTracks().forEach(t=>t.stop());
 };
+
 recorder.start();
 document.getElementById('recordStatus').textContent='Recording...';
+
 }catch(e){
-document.getElementById('recordStatus').textContent='Microphone permission denied. Use HTTPS and allow microphone.';
+document.getElementById('recordStatus').textContent=
+'Microphone permission denied. Use HTTPS and allow microphone.';
 }
 }
+
 function stopRecording(){
 if(recorder&&recorder.state!=='inactive'){
 recorder.stop();
@@ -588,33 +784,53 @@ document.getElementById('recordStatus').textContent='Recording saved.';
 }
 
 let audioContext=null;
+
 function getAudioContext(){
-if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();
+if(!audioContext){
+audioContext=new(window.AudioContext||window.webkitAudioContext)();
+}
 if(audioContext.state==='suspended')audioContext.resume();
 return audioContext;
 }
+
 function playNote(freq){
 const ac=getAudioContext();
 const osc=ac.createOscillator();
 const gain=ac.createGain();
-osc.type='sine';osc.frequency.value=freq;
+
+osc.type='sine';
+osc.frequency.value=freq;
+
 gain.gain.setValueAtTime(.25,ac.currentTime);
 gain.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.7);
-osc.connect(gain);gain.connect(ac.destination);
-osc.start();osc.stop(ac.currentTime+.7);
+
+osc.connect(gain);
+gain.connect(ac.destination);
+
+osc.start();
+osc.stop(ac.currentTime+.7);
 }
+
 function playDrum(freq){
 const ac=getAudioContext();
 const osc=ac.createOscillator();
 const gain=ac.createGain();
+
 osc.type='triangle';
 osc.frequency.setValueAtTime(freq,ac.currentTime);
 osc.frequency.exponentialRampToValueAtTime(40,ac.currentTime+.18);
+
 gain.gain.setValueAtTime(.5,ac.currentTime);
 gain.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);
-osc.connect(gain);gain.connect(ac.destination);
-osc.start();osc.stop(ac.currentTime+.2);
+
+osc.connect(gain);
+gain.connect(ac.destination);
+
+osc.start();
+osc.stop(ac.currentTime+.2);
 }
+
+renderPhoto();
 </script>
 </body>
 </html>
