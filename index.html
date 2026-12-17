@@ -3,233 +3,233 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sangram AI Song & Video Studio Pro</title>
 <style>
-:root{--panel:#111f39;--line:#294363;--accent:#42d7c5;--txt:#f4f7ff;--muted:#a9bad3}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#071020,#101d38);color:var(--txt);font:15px Arial,sans-serif}
-header{padding:22px 16px;text-align:center;background:#101d35;border-bottom:1px solid var(--line)}
-header h1{margin:0 0 7px;font-size:clamp(22px,4vw,34px)}
-header p{margin:0;color:var(--muted)}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px;position:sticky;top:0;background:#0b172c;z-index:5}
-button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#06201e;font-weight:700;cursor:pointer}
-button.secondary{background:#263b5d;color:#fff}
-button.danger{background:#b93853;color:#fff}
-.tab{display:none;max-width:1200px;margin:auto;padding:16px}
-.tab.active{display:block}
-.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:15px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px}
-.panel h2,.panel h3{margin:0 0 13px}
-.preview{background:#050b16;border:1px dashed #476080;border-radius:12px;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.preview canvas{width:100%;height:auto;max-height:70vh;display:block;touch-action:none}
-.preview video{max-width:100%;max-height:65vh}
-.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.controls label{color:var(--muted);font-size:13px}
-input,select{max-width:100%;background:#09162a;color:white;border:1px solid #385274;border-radius:8px;padding:9px}
+body{margin:0;background:#0c1224;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 12px;text-align:center;background:#151f3a}
+header h1{margin:0;font-size:25px;color:#65d9ff}
+header p{color:#bdc9e8;margin-bottom:0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:15px;background:#101a31;position:sticky;top:0;z-index:10}
+button,.btn{border:0;border-radius:8px;padding:11px 15px;background:#2468d8;color:white;cursor:pointer;font-weight:bold}
+button:hover,.btn:hover{background:#438bff}
+button.active{background:#08a9a1}
+main{max-width:1200px;margin:auto;padding:16px}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:#17243f;border:1px solid #304365;padding:16px;border-radius:13px;margin-bottom:17px}
+h2{color:#69d8ff;margin-top:0}
+h3{color:#a7caff}
+input,select,textarea{background:#0d1830;color:white;border:1px solid #405477;border-radius:7px;padding:10px;max-width:100%;margin:5px}
 input[type=file]{width:100%}
-input[type=range]{width:130px;padding:0}
-input[type=text]{min-width:140px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.bgcard{padding:0;overflow:hidden;background:#203654;color:white;border:1px solid #385274;text-align:left}
-.bgcard img{width:100%;height:78px;object-fit:cover;display:block}
-.bgcard span{display:block;padding:7px;font-size:12px}
-.status{color:var(--muted);font-size:13px;min-height:18px}
-.timeline{background:#081326;border-radius:9px;padding:12px;margin-top:12px}
-.clip{padding:9px;background:#1c3455;border-radius:7px;margin:6px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.small{font-size:12px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-footer{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:760px){
-.layout{grid-template-columns:1fr}
-.preview{min-height:230px}
-.gallery{grid-template-columns:repeat(2,1fr)}
-nav{position:static}
-.tab{padding:10px}
-.grid2{grid-template-columns:1fr}
+input[type=range]{width:100%}
+label{display:block;margin:10px 0 5px;color:#cbd8f4}
+canvas{display:block;max-width:100%;height:auto;background:#080d19;border-radius:9px;margin:12px auto;border:1px solid #536584;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.bgitem{cursor:pointer;background:#0b1529;border:2px solid #35476b;border-radius:10px;overflow:hidden}
+.bgitem img{width:100%;height:100px;object-fit:cover;display:block}
+.bgitem span{display:block;padding:8px;text-align:center;font-size:13px}
+.bgitem:hover{border-color:#4fe2d5}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.row>*{flex:1;min-width:160px}
+video,audio{width:100%;max-height:420px;margin-top:12px;background:#050505;border-radius:9px}
+.small{font-size:12px;color:#9eb0d1}
+.status{color:#68e8c2;min-height:20px}
+footer{text-align:center;padding:25px;background:#101a31;color:#9eb0d1;margin-top:25px}
+hr{border-color:#35476b}
+@media(max-width:600px){
+header h1{font-size:21px}
+main{padding:10px}
+nav{gap:6px}
+nav button{padding:10px;font-size:12px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<h1>🎬 Sangram AI Song & Video Studio Pro</h1>
-<p>Photo Studio • Video Editor • Song & Music Tools</p>
+<h1>🎨 Sangram AI Song & Video Studio Pro</h1>
+<p>Photo Editing • Video Editing • Song & Music Studio</p>
 </header>
 
 <nav>
-<button onclick="showTab('photo')">Photo Studio</button>
-<button class="secondary" onclick="showTab('video')">Video Editor</button>
-<button class="secondary" onclick="showTab('music')">Song & Music</button>
+<button class="active" onclick="showTab('photo',this)">Photo Studio</button>
+<button onclick="showTab('video',this)">Video Editor</button>
+<button onclick="showTab('music',this)">Song & Music</button>
 </nav>
 
 <main>
-<section id="photo" class="tab active">
-<div class="layout">
-<div>
-<div class="panel">
-<h2>Photo Preview</h2>
-<div class="preview">
-<canvas id="photoCanvas" width="1000" height="700"></canvas>
+
+<!-- PHOTO STUDIO -->
+<section id="photo" class="panel active">
+<div class="card">
+<h2>📸 Photo Studio</h2>
+<label>Upload Your Photo</label>
+<input type="file" id="photoFile" accept="image/*">
+<div class="tools">
+<button onclick="removeBackground()">✂️ AI Remove Background</button>
+<button onclick="undoPhoto()">↶ Undo</button>
+<button onclick="rotatePhoto()">↻ Rotate</button>
+<button onclick="flipPhoto()">↔ Flip</button>
+<button onclick="downloadPhoto()">⬇ Download PNG</button>
 </div>
-<div class="controls">
-<input id="photoFile" type="file" accept="image/*">
-<button onclick="removePhotoBg()">AI Remove Background</button>
-<button class="secondary" onclick="downloadPhoto()">Download PNG</button>
-</div>
-<div id="photoStatus" class="status">Upload a photo. Drag photo to move.</div>
+<p class="small">AI background removal needs internet. Processing depends on your device.</p>
+<p id="photoStatus" class="status"></p>
+<canvas id="photoCanvas" width="900" height="650"></canvas>
 </div>
 
-<div class="panel">
-<h3>Photo Controls</h3>
-<div class="controls">
-<label>Zoom <input id="pZoom" type="range" min="50" max="180" value="100" oninput="drawPhoto()"></label>
-<label>Brightness <input id="pBright" type="range" min="50" max="150" value="100" oninput="drawPhoto()"></label>
-<label>Contrast <input id="pContrast" type="range" min="50" max="160" value="100" oninput="drawPhoto()"></label>
-</div>
-<div class="controls">
-<input id="photoText" type="text" placeholder="Enter text / lyrics">
-<input id="textColor" type="color" value="#ffffff">
-<button onclick="drawPhoto()">Add Text</button>
-<button class="secondary" onclick="rotatePhoto()">Rotate</button>
-<button class="secondary" onclick="flipPhoto()">Flip</button>
-<button class="secondary" onclick="resetPhoto()">Reset</button>
-</div>
-<p class="small">Mouse ya finger se photo pakadkar move karein.</p>
-</div>
+<div class="card">
+<h2>🌄 Choose Background</h2>
+<div class="gallery" id="backgroundGallery"></div>
+<label>Upload Your Own Background</label>
+<input type="file" id="customBg" accept="image/*">
 </div>
 
-<aside>
-<div class="panel">
-<h3>22 Backgrounds</h3>
-<div id="backgroundGallery" class="gallery"></div>
-<div class="controls">
-<label>Upload Custom Background
-<input id="customBg" type="file" accept="image/*">
-</label>
+<div class="card">
+<h2>🛠 Photo Adjustments</h2>
+<label>Zoom</label>
+<input type="range" id="zoom" min="30" max="200" value="100">
+<label>Brightness</label>
+<input type="range" id="brightness" min="0" max="200" value="100">
+<label>Contrast</label>
+<input type="range" id="contrast" min="0" max="200" value="100">
+<label>Text on Photo</label>
+<input type="text" id="photoText" placeholder="Enter your text">
+<div class="tools">
+<button onclick="addText()">Add Text</button>
+<button onclick="clearText()">Clear Text</button>
 </div>
-</div>
-</aside>
 </div>
 </section>
 
-<section id="video" class="tab">
-<div class="layout">
+<!-- VIDEO EDITOR -->
+<section id="video" class="panel">
+<div class="card">
+<h2>🎬 Video Editor</h2>
+<label>Upload Video</label>
+<input type="file" id="videoFile" accept="video/*">
+<video id="videoPlayer" controls></video>
+<div class="row">
 <div>
-<div class="panel">
-<h2>Video Preview</h2>
-<div class="preview">
-<video id="videoPreview" controls playsinline></video>
+<label>Start Time (seconds)</label>
+<input type="number" id="trimStart" min="0" value="0">
 </div>
-<div class="controls">
-<input id="videoFiles" type="file" accept="video/*" multiple>
-<button onclick="playVideo()">Play</button>
-<button class="secondary" onclick="pauseVideo()">Pause</button>
-<button class="secondary" onclick="clearVideos()">Clear</button>
+<div>
+<label>End Time (seconds)</label>
+<input type="number" id="trimEnd" min="0" value="0">
 </div>
-<div id="videoStatus" class="status">Choose video files.</div>
 </div>
-
-<div class="panel">
-<h3>Video Editing</h3>
-<div class="grid2">
-<label>Trim Start (seconds)
-<input id="trimStart" type="number" min="0" value="0" step="0.1">
-</label>
-<label>Trim End (seconds)
-<input id="trimEnd" type="number" min="0" value="0" step="0.1">
-</label>
-<label>Playback Speed
-<select id="vSpeed">
-<option value="0.5">0.5x</option>
-<option value="1" selected>1x</option>
+<label>Playback Speed</label>
+<select id="videoSpeed">
+<option value="0.5">0.5x Slow</option>
+<option value="1" selected>1x Normal</option>
 <option value="1.5">1.5x</option>
-<option value="2">2x</option>
+<option value="2">2x Fast</option>
 </select>
-</label>
-<label>Filter
-<select id="vFilter">
+<label>Video Filter</label>
+<select id="videoFilter">
 <option value="none">Normal</option>
-<option value="grayscale(1)">Black & White</option>
-<option value="sepia(1)">Sepia</option>
-<option value="contrast(1.3) saturate(1.3)">Vivid</option>
-<option value="brightness(1.2)">Bright</option>
+<option value="grayscale(100%)">Black & White</option>
+<option value="sepia(100%)">Vintage</option>
+<option value="brightness(1.3)">Bright</option>
+<option value="contrast(1.4)">High Contrast</option>
 </select>
-</label>
-</div>
-<div class="controls">
+<div class="tools">
 <button onclick="applyVideoSettings()">Apply Settings</button>
-<button class="secondary" onclick="setTrimEnd()">Set End Time</button>
-<button onclick="exportVideo()">Export WebM</button>
+<button onclick="exportVideo()">Export Trimmed Video (WebM)</button>
 </div>
-<p class="small">Video export WebM format mein hai. MP4 export included nahi hai.</p>
-</div>
-</div>
-
-<aside>
-<div class="panel">
-<h3>Video Playlist</h3>
-<div id="videoList" class="timeline">No videos added.</div>
-</div>
-</aside>
+<p id="videoStatus" class="status"></p>
+<p class="small">WebM export support depends on your browser. This is a simple editor, not a full multitrack timeline.</p>
 </div>
 </section>
 
-<section id="music" class="tab">
-<div class="layout">
-<div>
-<div class="panel">
-<h2>Audio Player & Recorder</h2>
-<input id="audioFile" type="file" accept="audio/*">
-<audio id="audioPreview" controls style="width:100%;margin-top:12px"></audio>
-<div class="controls">
-<button onclick="startRecording()">Start Recording</button>
-<button class="danger" onclick="stopRecording()">Stop Recording</button>
+<!-- SONG AND MUSIC -->
+<section id="music" class="panel">
+<div class="card">
+<h2>🎵 Song & Music Studio</h2>
+<label>Upload Audio / Song</label>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="audioPlayer" controls></audio>
+<div class="tools">
+<button onclick="playAudio()">▶ Play</button>
+<button onclick="pauseAudio()">⏸ Pause</button>
 </div>
-<div id="recordStatus" class="status">Choose audio or record your voice.</div>
-<audio id="recordedAudio" controls style="width:100%"></audio>
 </div>
 
-<div class="panel">
-<h3>Simple Piano</h3>
-<div class="controls" id="pianoKeys"></div>
-<h3>Drum Beat</h3>
-<div class="controls">
-<button onclick="playDrum('kick')">Kick</button>
-<button onclick="playDrum('snare')">Snare</button>
-<button onclick="playDrum('hat')">Hi-hat</button>
-<button class="secondary" onclick="playBeat()">Play Beat</button>
+<div class="card">
+<h2>🎙 Voice Recorder</h2>
+<button onclick="startRecording()">🔴 Start Recording</button>
+<button onclick="stopRecording()">⏹ Stop Recording</button>
+<p id="recordStatus" class="status"></p>
+<audio id="recordedAudio" controls></audio>
 </div>
-<label>Master Volume
-<input id="masterVolume" type="range" min="0" max="1" step="0.05" value="0.6">
-</label>
+
+<div class="card">
+<h2>🎹 Virtual Piano</h2>
+<div class="tools" id="pianoKeys">
+<button onclick="playNote(261.63)">C</button>
+<button onclick="playNote(293.66)">D</button>
+<button onclick="playNote(329.63)">E</button>
+<button onclick="playNote(349.23)">F</button>
+<button onclick="playNote(392)">G</button>
+<button onclick="playNote(440)">A</button>
+<button onclick="playNote(493.88)">B</button>
+<button onclick="playNote(523.25)">C+</button>
 </div>
+<h3>🥁 Drum Sounds</h3>
+<div class="tools">
+<button onclick="playDrum(100)">Kick</button>
+<button onclick="playDrum(450)">Snare</button>
+<button onclick="playDrum(800)">Hi-Hat</button>
 </div>
-<aside>
-<div class="panel">
-<h3>Music Tools</h3>
-<p class="small">Piano aur drum sounds browser mein generate hote hain. Ye video export mein automatically mix nahi hote.</p>
-</div>
-</aside>
 </div>
 </section>
+
 </main>
 
-<footer>© Sangram AI Song & Video Studio Pro</footer>
+<footer>
+<p>© 2026 Sangram AI Song & Video Studio Pro</p>
+<p>Made for Photo, Video & Music Creativity</p>
+</footer>
 
 <script>
+function showTab(id,btn){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+}
+
+/* PHOTO EDITOR */
+const canvas=document.getElementById('photoCanvas');
+const ctx=canvas.getContext('2d');
+let originalPhoto=null;
+let photoImg=null;
+let bgImg=null;
+let photoRotation=0;
+let photoFlip=false;
+let photoZoom=1;
+let photoBrightness=100;
+let photoContrast=100;
+let photoCaption='';
+let photoX=0,photoY=0;
+let dragging=false,lastX=0,lastY=0;
+let undoStack=[];
+
 const backgrounds=[
 ['Sea Beach','photo-1500375592092-40eb2168fd21'],
 ['Mountain','photo-1464822759023-fed622ff2c3b'],
 ['Flower Garden','photo-1490750967868-88aa4486c946'],
-['Rose Garden','photo-1494972308805-463bc619d34b'],
-['Butterfly Garden','photo-1501004318641-b39e6451bec6'],
+['Rose Garden','photo-1778305071523-1090e19e621a'],
+['Butterfly Garden','photo-1715689524264-3cd49fb28603'],
 ['Sunset','photo-1500534623283-312aade485b7'],
 ['Green Forest','photo-1448375240586-882707db888b'],
 ['Wedding Mandap','photo-1519167758481-83f550bb49b3'],
 ['Royal Palace','photo-1600210492486-724fe5c67fb0'],
 ['Green Park','photo-1519331379826-f10be5486c6f'],
-['Flower Park Fountain','photo-1777734317642-93547f294130'],
+['Flower Park','photo-1470252649378-9c29740c9fa8'],
 ['Lake & Trees','photo-1501785888041-af3ef285b470'],
 ['Waterfall','photo-1432405972618-c60b0225b8f9'],
 ['Snow Mountain','photo-1519681393784-d120267933ba'],
@@ -237,414 +237,338 @@ const backgrounds=[
 ['Cherry Blossom','photo-1522383225653-ed111181a951'],
 ['Luxury Resort','photo-1571896349842-33c89424de2d'],
 ['Royal Courtyard','photo-1600210492486-724fe5c67fb0'],
-['Tea Garden','photo-1563911892437-1feda0179e1b'],
+['Tea Garden','photo-1677858741808-c843c4fcb81f'],
 ['Coconut Beach','photo-1519046904884-53103b34b206'],
 ['City Street','photo-1519501025264-65ba15a82390'],
 ['Autumn Forest','photo-1473448912268-2022ce9509d8']
-].map(([name,id])=>({
-name,
-url:`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1920&q=85`
-}));
+];
 
-function showTab(id){
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach((b,i)=>{
-b.className=['photo','video','music'][i]===id?'':'secondary';
+const gallery=document.getElementById('backgroundGallery');
+backgrounds.forEach(([name,id])=>{
+const div=document.createElement('div');
+div.className='bgitem';
+const img=document.createElement('img');
+img.loading='lazy';
+img.src=`https://images.unsplash.com/${id}?auto=format&fit=crop&w=500&q=75`;
+img.alt=name;
+const span=document.createElement('span');
+span.textContent=name;
+div.append(img,span);
+div.onclick=()=>loadBackground(`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1920&q=85`);
+gallery.appendChild(div);
 });
+
+function saveUndo(){
+if(!photoImg)return;
+undoStack.push({
+photoImg:photoImg,
+bgImg:bgImg,
+photoRotation:photoRotation,
+photoFlip:photoFlip,
+photoZoom:photoZoom,
+photoX:photoX,
+photoY:photoY,
+photoCaption:photoCaption
+});
+if(undoStack.length>15)undoStack.shift();
 }
 
-const pc=document.getElementById('photoCanvas');
-const ctx=pc.getContext('2d');
-let photo=null,bg=null,removed=null,rotation=0,flip=false;
-let photoX=0,photoY=0;
-let draggingPhoto=false,dragStartX=0,dragStartY=0;
-
-pc.style.cursor='grab';
-
-function loadImage(file,cb){
-const im=new Image();
-im.onload=()=>cb(im);
-im.src=URL.createObjectURL(file);
+function drawCover(img){
+if(!img)return;
+let scale=Math.max(canvas.width/img.width,canvas.height/img.height);
+let w=img.width*scale,h=img.height*scale;
+ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
 }
 
-function drawPhoto(){
-ctx.clearRect(0,0,pc.width,pc.height);
-if(bg)cover(ctx,bg,0,0,pc.width,pc.height);
-else{
-ctx.fillStyle='#182a45';
-ctx.fillRect(0,0,pc.width,pc.height);
-}
-if(photo){
+function renderPhoto(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#17243f';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+if(bgImg){
 ctx.save();
-ctx.translate(pc.width/2+photoX,pc.height/2+photoY);
-ctx.rotate(rotation*Math.PI/180);
-const zoom=+document.getElementById('pZoom').value/100;
-ctx.scale((flip?-1:1)*zoom,zoom);
-ctx.filter=`brightness(${document.getElementById('pBright').value}%) contrast(${document.getElementById('pContrast').value}%)`;
-const im=removed||photo;
-const scale=Math.min(600/im.width,620/im.height);
-ctx.drawImage(im,-im.width*scale/2,-im.height*scale/2,im.width*scale,im.height*scale);
+drawCover(bgImg);
 ctx.restore();
 }
-const t=document.getElementById('photoText').value;
-if(t){
+if(photoImg){
 ctx.save();
-ctx.font='bold 48px Arial';
+ctx.filter=`brightness(${photoBrightness}%) contrast(${photoContrast}%)`;
+ctx.translate(canvas.width/2+photoX,canvas.height/2+photoY);
+ctx.rotate(photoRotation*Math.PI/180);
+ctx.scale(photoFlip?-1:1,1);
+let scale=Math.min(canvas.width*.75/photoImg.width,canvas.height*.85/photoImg.height)*photoZoom;
+ctx.drawImage(photoImg,-photoImg.width*scale/2,-photoImg.height*scale/2,photoImg.width*scale,photoImg.height*scale);
+ctx.restore();
+}
+if(photoCaption){
+ctx.save();
+ctx.filter='none';
+ctx.font='bold 38px Arial';
 ctx.textAlign='center';
-ctx.lineWidth=4;
-ctx.strokeStyle='#142033';
-ctx.fillStyle=document.getElementById('textColor').value;
-ctx.strokeText(t,pc.width/2,pc.height-45);
-ctx.fillText(t,pc.width/2,pc.height-45);
+ctx.fillStyle='white';
+ctx.shadowColor='black';
+ctx.shadowBlur=6;
+ctx.fillText(photoCaption,canvas.width/2,canvas.height-35);
 ctx.restore();
 }
 }
-
-function cover(c,im,x,y,w,h){
-const s=Math.max(w/im.width,h/im.height);
-const sw=w/s,sh=h/s;
-c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);
-}
-
-// Mouse aur mobile touch se photo move
-function canvasPosition(e){
-const r=pc.getBoundingClientRect();
-return{
-x:(e.clientX-r.left)*(pc.width/r.width),
-y:(e.clientY-r.top)*(pc.height/r.height)
-};
-}
-
-pc.addEventListener('pointerdown',e=>{
-if(!photo)return;
-e.preventDefault();
-const p=canvasPosition(e);
-draggingPhoto=true;
-pc.setPointerCapture(e.pointerId);
-dragStartX=p.x-photoX;
-dragStartY=p.y-photoY;
-pc.style.cursor='grabbing';
-});
-
-pc.addEventListener('pointermove',e=>{
-if(!draggingPhoto)return;
-e.preventDefault();
-const p=canvasPosition(e);
-photoX=p.x-dragStartX;
-photoY=p.y-dragStartY;
-drawPhoto();
-});
-
-function stopPhotoDrag(){
-draggingPhoto=false;
-pc.style.cursor='grab';
-}
-pc.addEventListener('pointerup',stopPhotoDrag);
-pc.addEventListener('pointercancel',stopPhotoDrag);
-pc.addEventListener('lostpointercapture',stopPhotoDrag);
 
 document.getElementById('photoFile').onchange=e=>{
-if(e.target.files[0]){
-loadImage(e.target.files[0],im=>{
-photo=im;
-removed=null;
-photoX=0;
-photoY=0;
-rotation=0;
-flip=false;
-drawPhoto();
-document.getElementById('photoStatus').textContent='Photo loaded. Drag it to move.';
-});
-}
+const file=e.target.files[0];
+if(!file)return;
+const img=new Image();
+img.onload=()=>{
+saveUndo();
+photoImg=img;
+originalPhoto=img;
+photoX=0;photoY=0;
+photoRotation=0;photoFlip=false;
+renderPhoto();
+document.getElementById('photoStatus').textContent='Photo loaded successfully.';
 };
+img.src=URL.createObjectURL(file);
+};
+
+function loadBackground(url){
+const img=new Image();
+img.crossOrigin='anonymous';
+img.onload=()=>{
+saveUndo();
+bgImg=img;
+renderPhoto();
+document.getElementById('photoStatus').textContent='Background changed.';
+};
+img.onerror=()=>document.getElementById('photoStatus').textContent='Background load failed. Check your internet connection.';
+img.src=url;
+}
 
 document.getElementById('customBg').onchange=e=>{
-if(e.target.files[0]){
-loadImage(e.target.files[0],im=>{
-bg=im;
-drawPhoto();
-});
+const file=e.target.files[0];
+if(!file)return;
+const img=new Image();
+img.onload=()=>{
+saveUndo();bgImg=img;renderPhoto();
+};
+img.src=URL.createObjectURL(file);
+};
+
+document.getElementById('zoom').oninput=e=>{
+photoZoom=Number(e.target.value)/100;renderPhoto();
+};
+document.getElementById('brightness').oninput=e=>{
+photoBrightness=Number(e.target.value);renderPhoto();
+};
+document.getElementById('contrast').oninput=e=>{
+photoContrast=Number(e.target.value);renderPhoto();
+};
+
+function rotatePhoto(){saveUndo();photoRotation=(photoRotation+90)%360;renderPhoto();}
+function flipPhoto(){saveUndo();photoFlip=!photoFlip;renderPhoto();}
+function addText(){saveUndo();photoCaption=document.getElementById('photoText').value;renderPhoto();}
+function clearText(){saveUndo();photoCaption='';renderPhoto();}
+
+function undoPhoto(){
+const old=undoStack.pop();
+if(!old)return;
+photoImg=old.photoImg;
+bgImg=old.bgImg;
+photoRotation=old.photoRotation;
+photoFlip=old.photoFlip;
+photoZoom=old.photoZoom;
+photoX=old.photoX;
+photoY=old.photoY;
+photoCaption=old.photoCaption;
+renderPhoto();
 }
-};
 
-const gal=document.getElementById('backgroundGallery');
-backgrounds.forEach(b=>{
-const btn=document.createElement('button');
-btn.className='bgcard';
-btn.innerHTML=`<img loading="lazy" src="${b.url}" alt=""><span>${b.name}</span>`;
-btn.onclick=()=>{
-const im=new Image();
-im.crossOrigin='anonymous';
-im.onload=()=>{
-bg=im;
-drawPhoto();
-document.getElementById('photoStatus').textContent=b.name+' selected.';
-};
-im.onerror=()=>{
-document.getElementById('photoStatus').textContent='Background could not load. Try another.';
-};
-im.src=b.url;
-};
-gal.appendChild(btn);
+canvas.addEventListener('pointerdown',e=>{
+if(!photoImg)return;
+dragging=true;
+canvas.setPointerCapture(e.pointerId);
+lastX=e.offsetX*canvas.width/canvas.clientWidth;
+lastY=e.offsetY*canvas.height/canvas.clientHeight;
 });
+canvas.addEventListener('pointermove',e=>{
+if(!dragging)return;
+const x=e.offsetX*canvas.width/canvas.clientWidth;
+const y=e.offsetY*canvas.height/canvas.clientHeight;
+photoX+=x-lastX;photoY+=y-lastY;
+lastX=x;lastY=y;
+renderPhoto();
+});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointercancel',()=>dragging=false);
 
-async function removePhotoBg(){
-if(!photo){
-alert('Pehle photo upload karein.');
+async function removeBackground(){
+if(!photoImg){
+alert('Please upload a photo first.');
 return;
 }
-const s=document.getElementById('photoStatus');
-s.textContent='AI background removal loading...';
+const status=document.getElementById('photoStatus');
+status.textContent='AI background removal is loading...';
 try{
-const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
-const blob=await(await fetch(photo.src)).blob();
-const result=await mod.removeBackground(blob);
-loadImage(new File([result],'removed.png',{type:'image/png'}),im=>{
-removed=im;
-drawPhoto();
-s.textContent='Background removed. Select a new background.';
-});
-}catch(e){
-s.textContent='AI removal failed. Check internet or try another image.';
+const module=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+const file=document.getElementById('photoFile').files[0];
+if(!file)throw new Error('Please upload the original photo again.');
+const blob=await module.removeBackground(file);
+const url=URL.createObjectURL(blob);
+const img=new Image();
+img.onload=()=>{
+saveUndo();
+photoImg=img;
+renderPhoto();
+status.textContent='AI background removed successfully.';
+};
+img.onerror=()=>{status.textContent='Could not load processed photo.'};
+img.src=url;
+}catch(err){
+console.error(err);
+status.textContent='AI removal failed. Check internet, memory and browser support.';
 }
 }
 
 function downloadPhoto(){
-drawPhoto();
 try{
-const a=document.createElement('a');
-a.download='sangram-photo-studio.png';
-a.href=pc.toDataURL('image/png');
-a.click();
+const link=document.createElement('a');
+link.download='Sangram-AI-Photo.png';
+link.href=canvas.toDataURL('image/png');
+link.click();
 }catch(e){
-alert('Download failed. Try another background image.');
+alert('Download failed. Some external backgrounds may block canvas export. Try uploading your background image.');
 }
 }
 
-function rotatePhoto(){
-rotation=(rotation+90)%360;
-drawPhoto();
-}
-function flipPhoto(){
-flip=!flip;
-drawPhoto();
-}
-function resetPhoto(){
-rotation=0;
-flip=false;
-photoX=0;
-photoY=0;
-removed=null;
-['pZoom','pBright','pContrast'].forEach((id,i)=>{
-document.getElementById(id).value=[100,100,100][i];
-});
-drawPhoto();
-}
-
-let videos=[],currentVideo=-1;
-const vp=document.getElementById('videoPreview');
-
-document.getElementById('videoFiles').onchange=e=>{
-[...e.target.files].forEach(f=>{
-videos.push({file:f,url:URL.createObjectURL(f)});
-});
-renderVideoList();
-if(currentVideo<0&&videos.length)selectVideo(0);
+/* VIDEO EDITOR */
+const video=document.getElementById('videoPlayer');
+document.getElementById('videoFile').onchange=e=>{
+const file=e.target.files[0];
+if(!file)return;
+video.src=URL.createObjectURL(file);
+video.onloadedmetadata=()=>{
+document.getElementById('trimEnd').value=video.duration.toFixed(2);
+document.getElementById('videoStatus').textContent='Video loaded.';
+};
 };
 
-function renderVideoList(){
-const box=document.getElementById('videoList');
-box.innerHTML='';
-if(!videos.length){
-box.textContent='No videos added.';
-return;
-}
-videos.forEach((v,i)=>{
-const d=document.createElement('div');
-d.className='clip';
-const name=document.createElement('span');
-name.textContent=(i+1)+'. '+v.file.name;
-const btn=document.createElement('button');
-btn.className='secondary';
-btn.textContent='Open';
-btn.onclick=()=>selectVideo(i);
-d.append(name,btn);
-box.appendChild(d);
-});
-}
-
-function selectVideo(i){
-currentVideo=i;
-vp.src=videos[i].url;
-vp.onloadedmetadata=()=>{
-document.getElementById('trimStart').value=0;
-document.getElementById('trimEnd').value=vp.duration;
-document.getElementById('videoStatus').textContent=videos[i].file.name+' loaded.';
-};
-}
-function playVideo(){vp.play()}
-function pauseVideo(){vp.pause()}
-
-function clearVideos(){
-vp.pause();
-videos.forEach(v=>URL.revokeObjectURL(v.url));
-videos=[];
-currentVideo=-1;
-vp.removeAttribute('src');
-vp.load();
-renderVideoList();
-document.getElementById('videoStatus').textContent='Playlist cleared.';
-}
-function setTrimEnd(){
-document.getElementById('trimEnd').value=vp.currentTime;
-}
 function applyVideoSettings(){
-vp.playbackRate=+document.getElementById('vSpeed').value;
-vp.style.filter=document.getElementById('vFilter').value;
-const st=+document.getElementById('trimStart').value;
-if(Number.isFinite(st)&&st>=0)vp.currentTime=Math.min(st,vp.duration||st);
-document.getElementById('videoStatus').textContent='Settings applied.';
+video.playbackRate=Number(document.getElementById('videoSpeed').value);
+video.style.filter=document.getElementById('videoFilter').value;
+document.getElementById('videoStatus').textContent='Preview settings applied.';
 }
 
 async function exportVideo(){
-if(currentVideo<0){
-alert('Pehle video select karein.');
+if(!video.src){
+alert('Upload a video first.');
 return;
 }
-if(!vp.captureStream||!window.MediaRecorder){
-alert('Video export is not supported by this browser.');
+if(!window.MediaRecorder||!video.captureStream){
+alert('Your browser does not support video recording export.');
 return;
 }
-const end=Math.min(+document.getElementById('trimEnd').value||vp.duration,vp.duration);
-const start=Math.max(0,+document.getElementById('trimStart').value||0);
-if(end<=start){
-alert('Trim end must be after trim start.');
+const start=Math.max(0,Number(document.getElementById('trimStart').value)||0);
+const end=Number(document.getElementById('trimEnd').value)||video.duration;
+if(end<=start||end>video.duration){
+alert('Please check start and end times.');
 return;
 }
-vp.playbackRate=+document.getElementById('vSpeed').value;
-vp.style.filter=document.getElementById('vFilter').value;
-vp.currentTime=start;
-await new Promise(resolve=>{
-if(Math.abs(vp.currentTime-start)<0.05)resolve();
-else vp.onseeked=resolve;
-});
-const stream=vp.captureStream();
+const status=document.getElementById('videoStatus');
+status.textContent='Preparing video export...';
+const stream=video.captureStream();
+let recorder;
 let chunks=[];
+try{
 const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
-let rec;
-try{rec=new MediaRecorder(stream,{mimeType:mime})}
-catch(e){rec=new MediaRecorder(stream)}
-rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-rec.onstop=()=>{
+recorder=new MediaRecorder(stream,{mimeType:mime});
+recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+recorder.onstop=()=>{
 const blob=new Blob(chunks,{type:'video/webm'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
-a.href=url;
-a.download='sangram-edited-video.webm';
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),30000);
-document.getElementById('videoStatus').textContent='Export finished.';
+a.href=url;a.download='Sangram-Edited-Video.webm';a.click();
+status.textContent='Export completed.';
 };
-rec.start();
-await vp.play();
-const timer=setInterval(()=>{
-if(vp.currentTime>=end||vp.ended){
-clearInterval(timer);
-vp.pause();
-rec.stop();
-}
-},100);
-}
-
-const af=document.getElementById('audioFile');
-const ap=document.getElementById('audioPreview');
-af.onchange=e=>{
-if(e.target.files[0])ap.src=URL.createObjectURL(e.target.files[0]);
+video.currentTime=start;
+video.playbackRate=Number(document.getElementById('videoSpeed').value);
+video.style.filter=document.getElementById('videoFilter').value;
+video.onseeked=()=>{
+recorder.start();
+video.play().catch(()=>{});
 };
+video.ontimeupdate=()=>{
+if(video.currentTime>=end){
+video.pause();
+if(recorder.state!=='inactive')recorder.stop();
+video.ontimeupdate=null;
+};
+};
+}catch(err){
+console.error(err);
+status.textContent='Export failed. Try another browser.';
+}
+}
 
-let mediaRecorder=null,audioChunks=[];
+/* MUSIC */
+const audio=document.getElementById('audioPlayer');
+document.getElementById('audioFile').onchange=e=>{
+const file=e.target.files[0];
+if(file)audio.src=URL.createObjectURL(file);
+};
+function playAudio(){audio.play();}
+function pauseAudio(){audio.pause();}
 
+let recorder=null,recordChunks=[];
 async function startRecording(){
 try{
 const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-audioChunks=[];
-mediaRecorder=new MediaRecorder(stream);
-mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
-mediaRecorder.onstop=()=>{
-const blob=new Blob(audioChunks,{type:'audio/webm'});
+recorder=new MediaRecorder(stream);
+recordChunks=[];
+recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};
+recorder.onstop=()=>{
+const blob=new Blob(recordChunks,{type:recorder.mimeType||'audio/webm'});
 document.getElementById('recordedAudio').src=URL.createObjectURL(blob);
 stream.getTracks().forEach(t=>t.stop());
 };
-mediaRecorder.start();
+recorder.start();
 document.getElementById('recordStatus').textContent='Recording...';
 }catch(e){
-document.getElementById('recordStatus').textContent='Microphone permission unavailable.';
+document.getElementById('recordStatus').textContent='Microphone permission denied or unavailable. Use HTTPS.';
 }
 }
-
 function stopRecording(){
-if(mediaRecorder&&mediaRecorder.state==='recording'){
-mediaRecorder.stop();
-document.getElementById('recordStatus').textContent='Recording saved.';
+if(recorder&&recorder.state!=='inactive'){
+recorder.stop();
+document.getElementById('recordStatus').textContent='Recording saved. Play it below.';
 }
 }
 
-let audioCtx=null;
-function audio(){
-if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-if(audioCtx.state==='suspended')audioCtx.resume();
-return audioCtx;
+let audioContext=null;
+function getAudioContext(){
+if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();
+if(audioContext.state==='suspended')audioContext.resume();
+return audioContext;
 }
-
-function tone(freq,dur=.25,type='sine'){
-const c=audio();
-const o=c.createOscillator();
-const g=c.createGain();
-o.type=type;
-o.frequency.value=freq;
-g.gain.value=+document.getElementById('masterVolume').value*.18;
-o.connect(g);
-g.connect(c.destination);
-o.start();
-g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);
-o.stop(c.currentTime+dur);
+function playNote(freq){
+const ac=getAudioContext();
+const osc=ac.createOscillator();
+const gain=ac.createGain();
+osc.type='sine';
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(.25,ac.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.7);
+osc.connect(gain);gain.connect(ac.destination);
+osc.start();osc.stop(ac.currentTime+.7);
 }
-
-const notes=[
-['C4',261.63],['D4',293.66],['E4',329.63],['F4',349.23],
-['G4',392],['A4',440],['B4',493.88],['C5',523.25]
-];
-
-notes.forEach(([n,f])=>{
-const b=document.createElement('button');
-b.textContent=n;
-b.onclick=()=>tone(f,.35);
-document.getElementById('pianoKeys').appendChild(b);
-});
-
-function playDrum(kind){
-const c=audio();
-const o=c.createOscillator();
-const g=c.createGain();
-o.connect(g);
-g.connect(c.destination);
-g.gain.setValueAtTime(.7,c.currentTime);
-g.gain.exponentialRampToValueAtTime(.001,c.currentTime+(kind==='hat'?.06:.25));
-o.frequency.setValueAtTime(kind==='kick'?120:kind==='snare'?220:800,c.currentTime);
-o.frequency.exponentialRampToValueAtTime(40,c.currentTime+.2);
-o.start();
-o.stop(c.currentTime+.26);
+function playDrum(freq){
+const ac=getAudioContext();
+const osc=ac.createOscillator();
+const gain=ac.createGain();
+osc.type='triangle';
+osc.frequency.setValueAtTime(freq,ac.currentTime);
+osc.frequency.exponentialRampToValueAtTime(40,ac.currentTime+.18);
+gain.gain.setValueAtTime(.5,ac.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);
+osc.connect(gain);gain.connect(ac.destination);
+osc.start();osc.stop(ac.currentTime+.2);
 }
-
-function playBeat(){
-playDrum('kick');
-setTimeout(()=>playDrum('hat'),250);
-setTimeout(()=>playDrum('snare'),500);
-setTimeout(()=>playDrum('hat'),750);
-}
-
-drawPhoto();
 </script>
 </body>
 </html>
