@@ -66,6 +66,7 @@ nav button{padding:10px;font-size:12px}
 <h2>📸 Photo Studio</h2>
 <label>Upload Your Photo</label>
 <input type="file" id="photoFile" accept="image/*">
+
 <div class="tools">
 <button onclick="removeBackground()">✂️ AI Remove Background</button>
 <button onclick="undoPhoto()">↶ Undo</button>
@@ -73,8 +74,10 @@ nav button{padding:10px;font-size:12px}
 <button onclick="flipPhoto()">↔ Flip</button>
 <button onclick="downloadPhoto()">⬇ Download PNG</button>
 </div>
+
 <p class="small">AI background removal needs internet and browser memory.</p>
 <p id="photoStatus" class="status"></p>
+
 <div class="canvas-wrap">
 <canvas id="photoCanvas" width="900" height="650"></canvas>
 </div>
@@ -91,12 +94,16 @@ nav button{padding:10px;font-size:12px}
 <h2>🛠 Photo Adjustments</h2>
 <label>Zoom</label>
 <input type="range" id="zoom" min="30" max="200" value="100">
+
 <label>Brightness</label>
 <input type="range" id="brightness" min="0" max="200" value="100">
+
 <label>Contrast</label>
 <input type="range" id="contrast" min="0" max="200" value="100">
+
 <label>Text on Photo</label>
 <input type="text" id="photoText" placeholder="Enter your text">
+
 <div class="tools">
 <button onclick="addText()">Add Text</button>
 <button onclick="clearText()">Clear Text</button>
@@ -109,7 +116,9 @@ nav button{padding:10px;font-size:12px}
 <h2>🎬 Video Editor</h2>
 <label>Upload Video</label>
 <input type="file" id="videoFile" accept="video/*">
+
 <video id="videoPlayer" controls></video>
+
 <div class="row">
 <div>
 <label>Start Time (seconds)</label>
@@ -120,6 +129,7 @@ nav button{padding:10px;font-size:12px}
 <input type="number" id="trimEnd" min="0" value="0">
 </div>
 </div>
+
 <label>Playback Speed</label>
 <select id="videoSpeed">
 <option value="0.5">0.5x Slow</option>
@@ -127,6 +137,7 @@ nav button{padding:10px;font-size:12px}
 <option value="1.5">1.5x</option>
 <option value="2">2x Fast</option>
 </select>
+
 <label>Video Filter</label>
 <select id="videoFilter">
 <option value="none">Normal</option>
@@ -135,10 +146,12 @@ nav button{padding:10px;font-size:12px}
 <option value="brightness(1.3)">Bright</option>
 <option value="contrast(1.4)">High Contrast</option>
 </select>
+
 <div class="tools">
 <button onclick="applyVideoSettings()">Apply Settings</button>
 <button onclick="exportVideo()">Export Video (WebM)</button>
 </div>
+
 <p id="videoStatus" class="status"></p>
 <p class="small">Export format WebM hai, MP4 nahi.</p>
 </div>
@@ -150,6 +163,7 @@ nav button{padding:10px;font-size:12px}
 <label>Upload Audio / Song</label>
 <input type="file" id="audioFile" accept="audio/*">
 <audio id="audioPlayer" controls></audio>
+
 <div class="tools">
 <button onclick="playAudio()">▶ Play</button>
 <button onclick="pauseAudio()">⏸ Pause</button>
@@ -176,6 +190,7 @@ nav button{padding:10px;font-size:12px}
 <button onclick="playNote(493.88)">B</button>
 <button onclick="playNote(523.25)">C+</button>
 </div>
+
 <h3>🥁 Drum Sounds</h3>
 <div class="tools">
 <button onclick="playDrum(100)">Kick</button>
@@ -201,6 +216,7 @@ btn.classList.add('active');
 }
 
 /* PHOTO STUDIO */
+
 const canvas=document.getElementById('photoCanvas');
 const ctx=canvas.getContext('2d');
 
@@ -211,15 +227,13 @@ let photoCaption='',photoX=0,photoY=0;
 let dragging=false,lastX=0,lastY=0;
 let undoStack=[];
 
-/* REAL BUTTERFLY SYSTEM */
-const BUTTERFLY_COUNT=150;
+/* BUTTERFLY SYSTEM */
 
-const realButterflyURL=
-'https://pngimg.com/uploads/butterfly/butterfly_PNG1008.png';
+const BUTTERFLY_COUNT=150;
+const realButterflyURL='https://pngimg.com/uploads/butterfly/butterfly_PNG1008.png';
 
 const realButterflyImage=new Image();
 realButterflyImage.crossOrigin='anonymous';
-realButterflyImage.src=realButterflyURL;
 
 let realButterflies=[];
 let showButterflies=false;
@@ -230,21 +244,98 @@ realButterflies=[];
 
 for(let i=0;i<BUTTERFLY_COUNT;i++){
 realButterflies.push({
-x:Math.random()*900,
-y:Math.random()*650,
-size:15+Math.random()*30,
-speed:0.35+Math.random()*1.1,
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:18+Math.random()*32,
+speed:0.4+Math.random()*1.2,
 direction:Math.random()*Math.PI*2,
 phase:Math.random()*Math.PI*2,
-flapSpeed:0.08+Math.random()*0.12,
-turnSpeed:0.01+Math.random()*0.025,
-opacity:0.65+Math.random()*0.35,
-flip:Math.random()>.5
+flapSpeed:0.08+Math.random()*0.15,
+opacity:0.75+Math.random()*0.25
 });
 }
 }
 
+function drawRealButterflies(){
+if(!realButterflyImage.complete||!realButterflyImage.naturalWidth)return;
+
+realButterflies.forEach(b=>{
+b.phase+=b.flapSpeed;
+b.direction+=(Math.random()-0.5)*0.025;
+
+b.x+=Math.cos(b.direction)*b.speed;
+b.y+=Math.sin(b.direction)*b.speed;
+
+if(b.x>canvas.width+50)b.x=-50;
+if(b.x< -50)b.x=canvas.width+50;
+if(b.y>canvas.height+50)b.y=-50;
+if(b.y< -50)b.y=canvas.height+50;
+
+const flap=0.55+Math.abs(Math.sin(b.phase))*0.45;
+
+ctx.save();
+ctx.globalAlpha=b.opacity;
+ctx.translate(b.x,b.y);
+ctx.rotate(b.direction);
+ctx.scale(flap,1);
+
+ctx.drawImage(
+realButterflyImage,
+-b.size/2,
+-b.size/2,
+b.size,
+b.size
+);
+
+ctx.restore();
+});
+}
+
+function startButterflyAnimation(){
+if(butterflyAnimation)return;
+
+function animate(){
+if(!showButterflies){
+butterflyAnimation=null;
+return;
+}
+renderPhoto();
+butterflyAnimation=requestAnimationFrame(animate);
+}
+
+butterflyAnimation=requestAnimationFrame(animate);
+}
+
+function stopButterflyAnimation(){
+showButterflies=false;
+
+if(butterflyAnimation){
+cancelAnimationFrame(butterflyAnimation);
+butterflyAnimation=null;
+}
+
+renderPhoto();
+}
+
+realButterflyImage.onload=()=>{
 createRealButterflies();
+
+document.getElementById('photoStatus').textContent=
+'Butterfly image loaded successfully.';
+
+if(showButterflies)startButterflyAnimation();
+renderPhoto();
+};
+
+realButterflyImage.onerror=()=>{
+document.getElementById('photoStatus').textContent=
+'Butterfly image loading failed. Check internet connection.';
+};
+
+realButterflyImage.src=realButterflyURL;
+createRealButterflies();
+
+/* BACKGROUNDS */
 
 const backgrounds=[
 ['Sea Beach','photo-1500375592092-40eb2168fd21'],
@@ -272,7 +363,7 @@ const backgrounds=[
 ];
 
 function imageURL(id,width){
-return id.startsWith('http') ? id :
+return id.startsWith('http')?id:
 `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 }
 
@@ -299,8 +390,9 @@ if(name==='Butterfly Garden'){
 showButterflies=true;
 createRealButterflies();
 startButterflyAnimation();
+
 document.getElementById('photoStatus').textContent=
-'Loading flower garden and realistic butterflies...';
+'Butterfly Garden selected. Loading butterflies...';
 }else{
 stopButterflyAnimation();
 }
@@ -311,81 +403,7 @@ loadBackground(imageURL(id,1920));
 gallery.appendChild(div);
 });
 
-function startButterflyAnimation(){
-if(butterflyAnimation)return;
-
-function animate(){
-if(!showButterflies){
-butterflyAnimation=null;
-return;
-}
-
-renderPhoto();
-butterflyAnimation=requestAnimationFrame(animate);
-}
-
-butterflyAnimation=requestAnimationFrame(animate);
-}
-
-function stopButterflyAnimation(){
-showButterflies=false;
-
-if(butterflyAnimation){
-cancelAnimationFrame(butterflyAnimation);
-butterflyAnimation=null;
-}
-
-renderPhoto();
-}
-
-function drawRealButterflies(){
-if(!realButterflyImage.complete||
-!realButterflyImage.naturalWidth)return;
-
-realButterflies.forEach(b=>{
-b.phase+=b.flapSpeed;
-b.direction+=(Math.random()-.5)*b.turnSpeed;
-
-b.x+=Math.cos(b.direction)*b.speed;
-b.y+=Math.sin(b.direction)*b.speed;
-
-if(b.x>940)b.x=-30;
-if(b.x< -40)b.x=930;
-if(b.y>680)b.y=-30;
-if(b.y< -40)b.y=670;
-
-const wingMovement=0.65+Math.abs(Math.sin(b.phase))*0.35;
-
-ctx.save();
-ctx.globalAlpha=b.opacity;
-ctx.translate(b.x,b.y);
-ctx.rotate(b.direction);
-ctx.scale((b.flip?-1:1)*wingMovement,1);
-
-ctx.drawImage(
-realButterflyImage,
--b.size/2,
--b.size/2,
-b.size,
-b.size
-);
-
-ctx.restore();
-});
-}
-
-realButterflyImage.onload=()=>{
-if(showButterflies){
-document.getElementById('photoStatus').textContent=
-'Real butterfly image loaded. 150 butterflies active.';
-}
-renderPhoto();
-};
-
-realButterflyImage.onerror=()=>{
-document.getElementById('photoStatus').textContent=
-'Butterfly PNG could not load. Check internet or image source.';
-};
+/* PHOTO FUNCTIONS */
 
 function saveUndo(){
 undoStack.push({
@@ -399,8 +417,11 @@ if(undoStack.length>15)undoStack.shift();
 
 function drawCover(img){
 if(!img)return;
+
 const scale=Math.max(canvas.width/img.width,canvas.height/img.height);
-const w=img.width*scale,h=img.height*scale;
+const w=img.width*scale;
+const h=img.height*scale;
+
 ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
 }
 
@@ -455,6 +476,7 @@ const file=e.target.files[0];
 if(!file)return;
 
 const img=new Image();
+
 img.onload=()=>{
 saveUndo();
 photoImg=img;
@@ -463,7 +485,9 @@ photoY=0;
 photoRotation=0;
 photoFlip=false;
 renderPhoto();
-document.getElementById('photoStatus').textContent='Photo loaded successfully.';
+
+document.getElementById('photoStatus').textContent=
+'Photo loaded successfully.';
 };
 
 img.src=URL.createObjectURL(file);
@@ -476,9 +500,10 @@ img.crossOrigin='anonymous';
 img.onload=()=>{
 bgImg=img;
 renderPhoto();
+
 document.getElementById('photoStatus').textContent=
 showButterflies?
-'Flower garden selected. Butterflies are flying.':
+'Butterfly Garden selected. Butterflies are flying.':
 'Background changed successfully.';
 };
 
@@ -494,14 +519,16 @@ document.getElementById('customBg').onchange=e=>{
 const file=e.target.files[0];
 if(!file)return;
 
+saveUndo();
 stopButterflyAnimation();
 
 const img=new Image();
+
 img.onload=()=>{
-saveUndo();
 bgImg=img;
 renderPhoto();
 };
+
 img.src=URL.createObjectURL(file);
 };
 
@@ -573,10 +600,14 @@ document.getElementById('contrast').value=photoContrast;
 renderPhoto();
 }
 
+/* PHOTO DRAG */
+
 canvas.addEventListener('pointerdown',e=>{
 if(!photoImg)return;
+
 dragging=true;
 canvas.setPointerCapture(e.pointerId);
+
 lastX=e.offsetX*canvas.width/canvas.clientWidth;
 lastY=e.offsetY*canvas.height/canvas.clientHeight;
 });
@@ -597,6 +628,8 @@ renderPhoto();
 
 canvas.addEventListener('pointerup',()=>dragging=false);
 canvas.addEventListener('pointercancel',()=>dragging=false);
+
+/* AI BACKGROUND REMOVAL */
 
 async function removeBackground(){
 if(!photoImg){
@@ -635,6 +668,8 @@ status.textContent=
 }
 }
 
+/* DOWNLOAD PHOTO */
+
 function downloadPhoto(){
 try{
 const a=document.createElement('a');
@@ -647,6 +682,7 @@ alert('Download failed. An external image may be blocking canvas export. Try you
 }
 
 /* VIDEO EDITOR */
+
 const video=document.getElementById('videoPlayer');
 
 document.getElementById('videoFile').onchange=e=>{
@@ -691,6 +727,7 @@ status.textContent='Preparing video export...';
 
 try{
 const stream=video.captureStream();
+
 const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?
 'video/webm;codecs=vp9':'video/webm';
 
@@ -705,9 +742,11 @@ recorder.onstop=()=>{
 const blob=new Blob(chunks,{type:'video/webm'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
+
 a.href=url;
 a.download='Sangram-Edited-Video.webm';
 a.click();
+
 status.textContent='Export completed.';
 };
 
@@ -726,7 +765,7 @@ if(video.currentTime>=end){
 video.pause();
 if(recorder.state!=='inactive')recorder.stop();
 video.ontimeupdate=null;
-};
+}
 };
 
 }catch(err){
@@ -736,6 +775,7 @@ status.textContent='Export failed. Try another browser.';
 }
 
 /* MUSIC STUDIO */
+
 const audio=document.getElementById('audioPlayer');
 
 document.getElementById('audioFile').onchange=e=>{
@@ -746,11 +786,14 @@ if(file)audio.src=URL.createObjectURL(file);
 function playAudio(){audio.play();}
 function pauseAudio(){audio.pause();}
 
+/* VOICE RECORDER */
+
 let recorder=null,recordChunks=[];
 
 async function startRecording(){
 try{
 const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+
 recorder=new MediaRecorder(stream);
 recordChunks=[];
 
@@ -763,11 +806,14 @@ const blob=new Blob(recordChunks,{
 type:recorder.mimeType||'audio/webm'
 });
 
-document.getElementById('recordedAudio').src=URL.createObjectURL(blob);
+document.getElementById('recordedAudio').src=
+URL.createObjectURL(blob);
+
 stream.getTracks().forEach(t=>t.stop());
 };
 
 recorder.start();
+
 document.getElementById('recordStatus').textContent='Recording...';
 
 }catch(e){
@@ -783,13 +829,17 @@ document.getElementById('recordStatus').textContent='Recording saved.';
 }
 }
 
+/* VIRTUAL PIANO AND DRUMS */
+
 let audioContext=null;
 
 function getAudioContext(){
 if(!audioContext){
 audioContext=new(window.AudioContext||window.webkitAudioContext)();
 }
+
 if(audioContext.state==='suspended')audioContext.resume();
+
 return audioContext;
 }
 
